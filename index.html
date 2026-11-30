@@ -193,6 +193,28 @@
       </div>
     </div>
 
+    <section id="why">
+      <h2 data-i18n="why_title">¿Por qué WearOSignal? Seguridad y transparencia primero</h2>
+      <p class="section-lead" data-i18n="why_lead">Creado para poder usar Signal desde tu muñeca sin sacrificar tu privacidad.</p>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="why1_t">Sin app oficial en Wear OS</h3>
+          <p data-i18n="why1_d">WearOSignal nació porque actualmente no existe una app compañera oficial de Signal para Wear OS que permita usar su servicio desde la muñeca e interactuar con tus amigos manteniendo lo más importante: la seguridad.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="why2_t">Librerías oficiales de Signal · Cero rastreo</h3>
+          <p data-i18n="why2_d">Construido de forma segura sobre las librerías oficiales de Signal (libsignal) con conexión directa a sus servidores. No se envía ni se rastrea ningún dato: puedes revisar y auditar todo el código fuente en GitHub cuando quieras.</p>
+          <p style="margin-top: 12px;">
+            <a class="btn btn-secondary" href="https://github.com/soycamiloypunto/wearosignal" target="_blank" rel="noopener" data-i18n="why2_btn">Auditar código en GitHub</a>
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="why3_t">Beta cerrada 100% gratuita</h3>
+          <p data-i18n="why3_d">Aunque la versión final en Google Play es de pago para apoyar el desarrollo independiente, la beta cerrada es completamente gratuita para que puedas probarla en tu reloj y ayudarnos a mejorarla.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="features">
       <h2 data-i18n="feat_title">Funciones diseñadas para tu reloj</h2>
       <p class="section-lead" data-i18n="feat_lead">Pensado para pantallas circulares, interacción rápida con una sola mano y consumo responsable de batería.</p>
@@ -225,8 +247,8 @@
     </section>
 
     <section id="beta">
-      <h2 data-i18n="beta_title">Únete a la Beta (Wear OS)</h2>
-      <p class="section-lead" data-i18n="beta_lead">¿Tienes un Samsung Galaxy Watch 4/5/6/7/Ultra u otro reloj con Wear OS 3+? Sigue estos 3 pasos en orden (acceso inmediato, sin esperas):</p>
+      <h2 data-i18n="beta_title">Únete a la Beta Gratuita (Wear OS)</h2>
+      <p class="section-lead" data-i18n="beta_lead">Aunque la app en Google Play es de pago, esta beta cerrada es 100% gratuita para mejorar juntos la app. ¿Tienes un Galaxy Watch 4/5/6/7/Ultra u otro reloj Wear OS 3+? Sigue estos 3 pasos en orden:</p>
       <div class="grid">
         <div class="card">
           <h3 data-i18n="beta_s1_t">1. Regístrate en Google Groups</h3>
@@ -341,6 +363,15 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         hero_badge: "Wear OS 3+ · Galaxy Watch 4 / 5 / 6 / 7 / Ultra · 5 Idiomas · AGPLv3",
         hero_desc: "Cliente independiente de Signal diseñado específicamente para relojes Wear OS. Lee tus chats, ancla favoritos, responde con notas de voz en vivo, emojis favoritos, respuestas rápidas y visualiza fotos, stickers, GIFs animados y videos directo desde tu muñeca.",
         cta_beta: "Unirme a la Beta", cta_github: "Código fuente en GitHub",
+        why_title: "¿Por qué WearOSignal? Seguridad y transparencia primero",
+        why_lead: "Creado para poder usar Signal desde tu muñeca sin sacrificar tu privacidad.",
+        why1_t: "Sin app oficial en Wear OS",
+        why1_d: "WearOSignal nació porque actualmente no existe una app compañera oficial de Signal para Wear OS que permita usar su servicio desde la muñeca e interactuar con tus amigos manteniendo lo más importante: la seguridad.",
+        why2_t: "Librerías oficiales de Signal · Cero rastreo",
+        why2_d: "Construido de forma segura sobre las librerías oficiales de Signal (libsignal) con conexión directa a sus servidores. No se envía ni se rastrea ningún dato: puedes revisar y auditar todo el código fuente en GitHub cuando quieras.",
+        why2_btn: "Auditar código en GitHub",
+        why3_t: "Beta cerrada 100% gratuita",
+        why3_d: "Aunque la versión final en Google Play es de pago para apoyar el desarrollo independiente, la beta cerrada es completamente gratuita para que puedas probarla en tu reloj y ayudarnos a mejorarla.",
         feat_title: "Funciones diseñadas para tu reloj", feat_lead: "Pensado para pantallas circulares, interacción rápida con una sola mano y consumo responsable de batería.",
         f1_t: "Lista de chats y hasta 3 anclados", f1_d: "Tarjetas claras con avatar, último mensaje y bisel giratorio, separadas de los 3 botones circulares. Mantén presionado para anclar (máx. 3) o eliminar un chat.",
         f2_t: "Notas de voz con ondas en vivo", f2_d: "Grabación AAC/M4A con visualizador dinámico de 13 barras reactivas al micrófono, subida cifrada a Signal CDN V4 y reproducción directa en la burbuja.",
@@ -348,7 +379,7 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         f4_t: "Fotos, stickers, GIFs y videos", f4_d: "Soporte completo para ver imágenes, stickers WebP, GIFs animados (ImageDecoder) y videos MP4 en pantalla completa.",
         f5_t: "Mensajes temporales y borrado sincronizado", f5_d: "Purga automáticamente mensajes expirados según el temporizador de Signal y sincroniza eliminaciones (Para mí, Para todos y borrar chat) con tu teléfono.",
         f6_t: "5 idiomas y ajustes Wear OS", f6_d: "Español, Inglés, Francés, Portugués e Italiano automáticos; contactos En Signal / Sin Signal, Tile, Complication, vaciar chats y desvincular reloj.",
-        beta_title: "Únete a la Beta (Wear OS)", beta_lead: "¿Tienes un Samsung Galaxy Watch 4/5/6/7/Ultra u otro reloj con Wear OS 3+? Sigue estos 3 pasos en orden (acceso inmediato, sin esperas):",
+        beta_title: "Únete a la Beta Gratuita (Wear OS)", beta_lead: "Aunque la app en Google Play es de pago, esta beta cerrada es 100% gratuita para mejorar juntos la app. ¿Tienes un Galaxy Watch 4/5/6/7/Ultra u otro reloj Wear OS 3+? Sigue estos 3 pasos en orden:",
         beta_s1_t: "1. Regístrate en Google Groups", beta_s1_d: "Entra al grupo oficial de testers usando la misma cuenta de Google que tienes en Google Play y pulsa «Unirme al grupo».",
         beta_b1: "1. Unirme a Google Groups",
         beta_s2_t: "2. Activa tu acceso a la Beta", beta_s2_d: "Abre el enlace de pruebas en la web con esa misma cuenta y pulsa «Convertirse en verificador / Become a tester».",
@@ -381,6 +412,15 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         hero_badge: "Wear OS 3+ · Galaxy Watch 4 / 5 / 6 / 7 / Ultra · 5 Languages · AGPLv3",
         hero_desc: "Independent open-source Signal client built specifically for Wear OS smartwatches. Read chats, pin favorites, reply with live-waveform voice notes, favorite emojis, quick replies, and view photos, stickers, animated GIFs & videos right from your wrist.",
         cta_beta: "Join the Beta", cta_github: "Source code on GitHub",
+        why_title: "Why WearOSignal? Security & Transparency First",
+        why_lead: "Built so you can use Signal from your wrist without compromising your privacy.",
+        why1_t: "No official Signal Wear OS app",
+        why1_d: "WearOSignal was created because there is currently no official Signal companion app for Wear OS that lets you use Signal from your wrist and stay in touch with friends while keeping what matters most: your security.",
+        why2_t: "Official Signal Libraries · Zero Tracking",
+        why2_d: "Securely built directly on Signal's official libraries (libsignal) with direct connections to official Signal servers. Nothing is tracked or sent anywhere else—you can inspect and audit the entire open-source codebase on GitHub anytime.",
+        why2_btn: "Audit source on GitHub",
+        why3_t: "Closed Beta is 100% Free",
+        why3_d: "Even though the final Google Play release is a paid app to support independent development, the closed beta is completely free so you can test it on your watch and help make it better.",
         feat_title: "Built for your watch", feat_lead: "Designed for circular screens, fast one-handed replies, and battery-friendly operation.",
         f1_t: "Chat list & up to 3 pinned chats", f1_d: "Clean chat cards with avatars, previews, and rotary bezel scrolling, clearly separated from the 3 circular action buttons. Long-press to pin (max 3) or delete.",
         f2_t: "Voice notes with live waveform", f2_d: "AAC/M4A recording with a live 13-bar microphone visualizer, encrypted Signal CDN V4 upload, and in-bubble audio playback.",
@@ -388,7 +428,7 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         f4_t: "Photos, stickers, GIFs & videos", f4_d: "Full viewing support for photos, WebP stickers, animated GIFs (ImageDecoder), and full-screen MP4 videos.",
         f5_t: "Disappearing messages & synced deletes", f5_d: "Automatically purges expired messages matching your Signal timer and syncs Delete for me, Delete for all, and chat deletions with your phone.",
         f6_t: "5 languages & Wear OS Settings", f6_d: "Automatic English, Spanish, French, Portuguese & Italian; On Signal / Not on Signal contacts, Tile, Complication, Clear chats & Unlink.",
-        beta_title: "Join the Beta (Wear OS)", beta_lead: "Own a Samsung Galaxy Watch 4/5/6/7/Ultra or Wear OS 3+ watch? Follow these 3 steps in order (instant open access, no approval wait):",
+        beta_title: "Join the Free Closed Beta (Wear OS)", beta_lead: "Although the Play Store app is paid, this closed beta is 100% free so we can improve the app together. Own a Galaxy Watch 4/5/6/7/Ultra or Wear OS 3+ watch? Follow these 3 steps in order:",
         beta_s1_t: "1. Join Google Groups", beta_s1_d: "Open the official testers group using the exact same Google account linked to your Google Play Store and click 'Join group'.",
         beta_b1: "1. Join Google Groups",
         beta_s2_t: "2. Opt in to the Beta (Web)", beta_s2_d: "Open the Google Play testing link with that same account and click 'Become a tester'.",
@@ -421,6 +461,15 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         hero_badge: "Wear OS 3+ · Galaxy Watch 4 / 5 / 6 / 7 / Ultra · 5 Langues · AGPLv3",
         hero_desc: "Client Signal indépendant et open source conçu pour Wear OS. Lisez vos discussions, épinglez vos favoris, répondez par messages vocaux avec onde en direct, emojis favoris, réponses rapides, et affichez photos, stickers, GIFs animés et vidéos.",
         cta_beta: "Rejoindre la Bêta", cta_github: "Code source sur GitHub",
+        why_title: "Pourquoi WearOSignal ? Sécurité et transparence avant tout",
+        why_lead: "Créé pour utiliser Signal depuis votre poignet sans jamais compromettre votre vie privée.",
+        why1_t: "Aucune app officielle sur Wear OS",
+        why1_d: "WearOSignal est né parce qu'il n'existe actuellement aucune application compagnon officielle de Signal pour Wear OS permettant d'échanger avec ses proches depuis sa montre tout en préservant l'essentiel : la sécurité.",
+        why2_t: "Bibliothèques officielles Signal · Zéro pistage",
+        why2_d: "Basé directement sur les bibliothèques officielles de Signal (libsignal) avec connexion directe aux serveurs officiels. Aucune donnée n'est collectée ni pistée : vous pouvez consulter et auditer tout le code sur GitHub.",
+        why2_btn: "Auditer le code sur GitHub",
+        why3_t: "Bêta fermée 100 % gratuite",
+        why3_d: "Bien que l'application finale sur Google Play soit payante pour soutenir le développement indépendant, la bêta fermée est entièrement gratuite pour la tester et nous aider à l'améliorer.",
         feat_title: "Conçu pour votre montre", feat_lead: "Pensé pour les écrans ronds, une utilisation rapide à une main et une autonomie maîtrisée.",
         f1_t: "Liste de discussions et 3 épinglées", f1_d: "Cartes claires avec avatar, aperçu et défilement par couronne, séparées des 3 boutons ronds. Appui long pour épingler (max 3) ou supprimer.",
         f2_t: "Vocaux avec onde audio en direct", f2_d: "Enregistrement AAC/M4A avec 13 barres réactives au micro, envoi chiffré Signal CDN V4 et lecture directe dans la bulle.",
@@ -428,7 +477,7 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         f4_t: "Photos, stickers, GIFs et vidéos", f4_d: "Affichage complet des photos, stickers WebP, GIFs animés (ImageDecoder) et vidéos MP4 en plein écran.",
         f5_t: "Messages éphémères et suppressions synchronisées", f5_d: "Efface automatiquement les messages expirés et synchronise les suppressions (Pour moi, Pour tous, discussion) avec votre téléphone.",
         f6_t: "5 langues et paramètres Wear OS", f6_d: "Français, Anglais, Espagnol, Portugais et Italien automatiques ; contacts Sur Signal / Sans Signal, Tuile, Complication et dissociation.",
-        beta_title: "Rejoindre la Bêta (Wear OS)", beta_lead: "Vous avez une Samsung Galaxy Watch 4/5/6/7/Ultra ou une montre Wear OS 3+ ? Suivez ces 3 étapes dans l'ordre (accès immédiat) :",
+        beta_title: "Rejoindre la Bêta Gratuite (Wear OS)", beta_lead: "Bien que l'app sur Google Play soit payante, cette bêta fermée est 100 % gratuite pour l'améliorer ensemble. Vous avez une Galaxy Watch 4/5/6/7/Ultra ou une montre Wear OS 3+ ? Suivez ces 3 étapes :",
         beta_s1_t: "1. Rejoignez Google Groups", beta_s1_d: "Ouvrez le groupe officiel avec le même compte Google que Google Play et cliquez sur « Rejoindre le groupe ».",
         beta_b1: "1. Rejoindre Google Groups",
         beta_s2_t: "2. Activez l'accès Bêta (Web)", beta_s2_d: "Ouvrez le lien de test Google Play avec ce même compte et cliquez sur « Devenir testeur ».",
@@ -461,6 +510,15 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         hero_badge: "Wear OS 3+ · Galaxy Watch 4 / 5 / 6 / 7 / Ultra · 5 Idiomas · AGPLv3",
         hero_desc: "Cliente independente e open source do Signal feito para Wear OS. Leia conversas, fixe favoritas, responda com áudios de onda ao vivo, emojis favoritos, respostas rápidas e veja fotos, figurinhas, GIFs animados e vídeos no pulso.",
         cta_beta: "Entrar na Beta", cta_github: "Código-fonte no GitHub",
+        why_title: "Por que o WearOSignal? Segurança e transparência em primeiro lugar",
+        why_lead: "Criado para usar o Signal direto do seu pulso sem abrir mão da privacidade.",
+        why1_t: "Sem app oficial no Wear OS",
+        why1_d: "O WearOSignal nasceu porque atualmente não existe um aplicativo oficial do Signal para Wear OS que permita usar o serviço no pulso e conversar com seus amigos mantendo o mais importante: a segurança.",
+        why2_t: "Bibliotecas oficiais do Signal · Zero rastreamento",
+        why2_d: "Desenvolvido com segurança sobre as bibliotecas oficiais do Signal (libsignal) com conexão direta aos servidores oficiais. Nada é enviado ou rastreado: você pode acessar o código-fonte no GitHub e auditá-lo.",
+        why2_btn: "Auditar código no GitHub",
+        why3_t: "Beta fechada 100% gratuita",
+        why3_d: "Embora o app final no Google Play seja pago para apoiar o desenvolvimento independente, a beta fechada é totalmente gratuita para que você teste no relógio e ajude a melhorá-lo.",
         feat_title: "Feito para o seu relógio", feat_lead: "Projetado para telas circulares, uso rápido com uma mão e baixo consumo de bateria.",
         f1_t: "Lista de conversas e até 3 fixadas", f1_d: "Cartões claros com avatar, prévia e rolagem pela coroa, separados dos 3 botões circulares. Pressione e segure para fixar (máx. 3) ou excluir.",
         f2_t: "Áudios com ondas ao vivo", f2_d: "Gravação AAC/M4A com 13 barras reativas ao microfone, envio criptografado Signal CDN V4 e reprodução direta no balão.",
@@ -468,7 +526,7 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         f4_t: "Fotos, figurinhas, GIFs e vídeos", f4_d: "Visualização completa de fotos, figurinhas WebP, GIFs animados (ImageDecoder) e vídeos MP4 em tela cheia.",
         f5_t: "Mensagens temporárias e exclusão sincronizada", f5_d: "Remove automaticamente mensagens expiradas e sincroniza exclusões (Para mim, Para todos e excluir chat) com seu celular.",
         f6_t: "5 idiomas e configurações Wear OS", f6_d: "Português, Espanhol, Inglês, Francês e Italiano automáticos; contatos No Signal / Sem Signal, Bloco, Complicação e desvincular.",
-        beta_title: "Entre na Beta (Wear OS)", beta_lead: "Tem um Samsung Galaxy Watch 4/5/6/7/Ultra ou relógio Wear OS 3+? Siga estes 3 passos em ordem (acesso imediato):",
+        beta_title: "Entre na Beta Gratuita (Wear OS)", beta_lead: "Embora o app no Google Play seja pago, esta beta fechada é 100% gratuita para evoluirmos juntos. Tem um Galaxy Watch 4/5/6/7/Ultra ou relógio Wear OS 3+? Siga estes 3 passos em ordem:",
         beta_s1_t: "1. Cadastre-se no Google Groups", beta_s1_d: "Acesse o grupo oficial de testadores com a mesma conta Google da Play Store e clique em «Participar do grupo».",
         beta_b1: "1. Entrar no Google Groups",
         beta_s2_t: "2. Ative seu acesso na Beta (Web)", beta_s2_d: "Abra o link oficial de testes do Google Play com essa mesma conta e clique em «Tornar-se um testador».",
@@ -501,6 +559,15 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         hero_badge: "Wear OS 3+ · Galaxy Watch 4 / 5 / 6 / 7 / Ultra · 5 Lingue · AGPLv3",
         hero_desc: "Client Signal indipendente e open source progettato per Wear OS. Leggi le chat, fissa le preferite, rispondi con note vocali con onde live, emoji preferite, risposte rapide e guarda foto, sticker, GIF animate e video dal polso.",
         cta_beta: "Unisciti alla Beta", cta_github: "Codice sorgente su GitHub",
+        why_title: "Perché WearOSignal? Sicurezza e trasparenza prima di tutto",
+        why_lead: "Creato per usare Signal dal tuo polso senza mai rinunciare alla privacy.",
+        why1_t: "Nessuna app ufficiale su Wear OS",
+        why1_d: "WearOSignal è nato perché attualmente non esiste un'app companion ufficiale di Signal per Wear OS che permetta di usare il servizio dal polso e restare in contatto con gli amici mantenendo ciò che conta di più: la sicurezza.",
+        why2_t: "Librerie ufficiali Signal · Zero tracciamento",
+        why2_d: "Costruito in sicurezza sulle librerie ufficiali di Signal (libsignal) con connessione diretta ai server ufficiali. Nessun dato viene inviato o tracciato: puoi visitare GitHub e verificare l'intero codice sorgente.",
+        why2_btn: "Verifica il codice su GitHub",
+        why3_t: "Beta chiusa 100% gratuita",
+        why3_d: "Anche se l'app finale su Google Play è a pagamento per supportare lo sviluppo indipendente, la beta chiusa è completamente gratuita per provarla sul tuo orologio e aiutarci a migliorarla.",
         feat_title: "Pensato per il tuo orologio", feat_lead: "Ottimizzato per schermi rotondi, risposte rapide con una mano e consumi ridotti.",
         f1_t: "Lista chat e fino a 3 fissate", f1_d: "Schede chiare con avatar, anteprima e ghiera girevole, separate dai 3 pulsanti circolari. Tieni premuto per fissare (max 3) o eliminare.",
         f2_t: "Note vocali con onde dal vivo", f2_d: "Registrazione AAC/M4A con 13 barre reattive al microfono, invio cifrato Signal CDN V4 e riproduzione nella bolla.",
@@ -508,7 +575,7 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         f4_t: "Foto, sticker, GIF e video", f4_d: "Supporto completo per foto, sticker WebP, GIF animate (ImageDecoder) e video MP4 a schermo intero.",
         f5_t: "Messaggi a scomparsa ed eliminazioni sincronizzate", f5_d: "Elimina automaticamente i messaggi scaduti e sincronizza le eliminazioni (Per me, Per tutti, elimina chat) con il telefono.",
         f6_t: "5 lingue e impostazioni Wear OS", f6_d: "Italiano, Inglese, Spagnolo, Francese e Portoghese automatici; contatti Su Signal / Senza Signal, Scheda, Complicazione e scollega.",
-        beta_title: "Unisciti alla Beta (Wear OS)", beta_lead: "Hai un Samsung Galaxy Watch 4/5/6/7/Ultra o un orologio Wear OS 3+? Segui questi 3 passaggi in ordine (accesso immediato):",
+        beta_title: "Unisciti alla Beta Gratuita (Wear OS)", beta_lead: "Anche se l'app su Google Play è a pagamento, questa beta chiusa è 100% gratuita per migliorarla insieme. Hai un Galaxy Watch 4/5/6/7/Ultra o un orologio Wear OS 3+? Segui questi 3 passaggi:",
         beta_s1_t: "1. Iscriviti a Google Groups", beta_s1_d: "Apri il gruppo ufficiale dei tester con lo stesso account Google usato su Google Play e clicca «Partecipa al gruppo».",
         beta_b1: "1. Entra in Google Groups",
         beta_s2_t: "2. Attiva l'accesso Beta (Web)", beta_s2_d: "Apri il link di test di Google Play con lo stesso account e clicca «Diventa un tester».",
