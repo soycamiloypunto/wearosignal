@@ -95,4 +95,8 @@
     <string name="safety_number_subtitle">Verificar cifrado E2E</string>
     <string name="safety_number_hint">Compara estos dígitos con el teléfono de tu contacto para verificar el cifrado.</string>
     <string name="safety_number_unavailable">Envía o recibe un mensaje primero para generar el número de seguridad.</string>
+    <string name="status_theme">Tema</string>
+    <string name="status_theme_auto">Auto</string>
+    <string name="status_theme_dark">Oscuro</string>
+    <string name="status_theme_light">Claro</string>
 </resources>

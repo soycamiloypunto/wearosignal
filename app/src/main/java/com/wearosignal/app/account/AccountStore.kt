@@ -183,12 +183,30 @@ class AccountStore(context: Context) {
   fun showMessageForChat(peer: String): Boolean = prefs.getBoolean("chat_show_msg_$peer", true)
   fun setShowMessageForChat(peer: String, show: Boolean) = prefs.edit { putBoolean("chat_show_msg_$peer", show) }
 
+  private val _themeModeFlow = kotlinx.coroutines.flow.MutableStateFlow(
+    prefs.getString("theme_mode", THEME_AUTO) ?: THEME_AUTO
+  )
+  val themeModeFlow: kotlinx.coroutines.flow.StateFlow<String> = _themeModeFlow
+
+  /** App appearance: "auto" (follow system), "dark" (Material 3 Expressive OLED), or "light". */
+  var themeMode: String
+    get() = prefs.getString("theme_mode", THEME_AUTO) ?: THEME_AUTO
+    set(value) {
+      val normalized = if (value in listOf(THEME_AUTO, THEME_DARK, THEME_LIGHT)) value else THEME_AUTO
+      prefs.edit { putString("theme_mode", normalized) }
+      _themeModeFlow.value = normalized
+    }
+
   fun clear() {
     prefs.edit { clear() }
+    _themeModeFlow.value = THEME_AUTO
   }
 
   companion object {
     const val MAX_PINNED_CHATS = 3
+    const val THEME_AUTO = "auto"
+    const val THEME_DARK = "dark"
+    const val THEME_LIGHT = "light"
     val DEFAULT_FAVORITE_EMOJIS = listOf("👍", "❤️", "😂", "😊", "🙏", "👌", "🔥", "😢", "🎉")
     val DEFAULT_QUICK_REPLIES = listOf("Ok 👍", "Ya voy", "En un momento", "Gracias", "Te llamo luego")
   }

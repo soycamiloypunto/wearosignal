@@ -95,4 +95,8 @@
     <string name="safety_number_subtitle">Verify end-to-end encryption</string>
     <string name="safety_number_hint">Compare these digits with your contact\'s phone to verify encryption.</string>
     <string name="safety_number_unavailable">Send or receive a message first to generate the safety number.</string>
+    <string name="status_theme">Theme</string>
+    <string name="status_theme_auto">Auto</string>
+    <string name="status_theme_dark">Dark</string>
+    <string name="status_theme_light">Light</string>
 </resources>

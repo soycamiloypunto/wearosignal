@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
       permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
     setContent {
-      MaterialTheme {
+      WearOSignalTheme {
         WearSignalNavHost()
       }
     }

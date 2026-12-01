@@ -46,14 +46,10 @@ import com.wearosignal.app.link.LinkingViewModel
 @Composable
 fun PairingScreen(viewModel: LinkingViewModel, onLinked: () -> Unit) {
   val state by viewModel.state.collectAsState()
-  val bgBrush = remember {
-    Brush.radialGradient(
-      colors = listOf(Color(0xFF101B33), Color(0xFF020409), Color.Black)
-    )
-  }
+  val palette = LocalExpressivePalette.current
 
   Box(
-    modifier = Modifier.fillMaxSize().background(bgBrush),
+    modifier = Modifier.fillMaxSize().background(palette.background),
     contentAlignment = Alignment.Center
   ) {
     when (val s = state) {
@@ -88,17 +84,17 @@ fun PairingScreen(viewModel: LinkingViewModel, onLinked: () -> Unit) {
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.caption1,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = palette.onSurface
           )
           Spacer(modifier = Modifier.height(6.dp))
 
-          // High-contrast crisp QR card framed with Liquid Glass cyan glow
+          // High-contrast crisp QR card framed with Material 3 Expressive border
           Box(
             modifier = Modifier
               .size(qrSizeDp + 14.dp)
               .clip(qrCardShape)
               .background(Color.White)
-              .border(2.dp, GlassColors.AccentCyan.copy(alpha = 0.65f), qrCardShape),
+              .border(2.dp, palette.primary.copy(alpha = 0.7f), qrCardShape),
             contentAlignment = Alignment.Center
           ) {
             Image(
@@ -110,26 +106,26 @@ fun PairingScreen(viewModel: LinkingViewModel, onLinked: () -> Unit) {
 
           Spacer(modifier = Modifier.height(8.dp))
 
-          // Frosted Liquid Glass instruction card so the user knows where to scan in Signal
+          // Material 3 Expressive instruction card so the user knows where to scan in Signal
           Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
               .fillMaxWidth()
-              .liquidGlassSurface(RoundedCornerShape(16.dp), pinned = true)
+              .liquidGlassSurface(RoundedCornerShape(22.dp), pinned = true)
               .padding(horizontal = 10.dp, vertical = 8.dp)
           ) {
             Text(
               text = stringResource(R.string.pairing_instructions_title),
               style = MaterialTheme.typography.caption3,
               fontWeight = FontWeight.Bold,
-              color = GlassColors.AccentCyan,
+              color = palette.primary,
               textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
               text = stringResource(R.string.pairing_instructions_steps),
               style = MaterialTheme.typography.caption3.copy(lineHeight = 13.sp),
-              color = Color.White.copy(alpha = 0.92f),
+              color = palette.onSurface,
               textAlign = TextAlign.Center
             )
           }
@@ -144,14 +140,14 @@ fun PairingScreen(viewModel: LinkingViewModel, onLinked: () -> Unit) {
               .liquidGlassSurface(RoundedCornerShape(50))
               .clickable { viewModel.restart() }
           ) {
-            Text("⟳", style = MaterialTheme.typography.body2, color = GlassColors.AccentCyan)
+            Text("⟳", style = MaterialTheme.typography.body2, color = palette.primary)
           }
 
           Spacer(modifier = Modifier.height(4.dp))
           Text(
             text = "v${BuildConfig.VERSION_NAME}",
             style = MaterialTheme.typography.caption3,
-            color = GlassColors.TextSecondary
+            color = palette.onSurfaceVariant
           )
         }
       }

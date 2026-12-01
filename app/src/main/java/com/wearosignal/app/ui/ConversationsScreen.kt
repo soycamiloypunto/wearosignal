@@ -65,6 +65,7 @@ fun ConversationsScreen(
   onOpenSettings: () -> Unit
 ) {
   val listState = rememberScalingLazyListState()
+  val palette = LocalExpressivePalette.current
   var selectedForMenu by remember { mutableStateOf<ConversationRow?>(null) }
   var confirmDelete by remember { mutableStateOf(false) }
   var pinLimitNotice by remember { mutableStateOf(false) }
@@ -72,11 +73,7 @@ fun ConversationsScreen(
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(
-        Brush.radialGradient(
-          colors = listOf(Color(0xFF0E1729), Color(0xFF000000))
-        )
-      )
+      .background(palette.background)
   ) {
     ScalingLazyColumn(state = listState) {
       item {
@@ -87,13 +84,13 @@ fun ConversationsScreen(
           Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.title3.copy(fontWeight = FontWeight.Bold),
-            color = Color.White,
+            color = palette.onSurface,
             textAlign = TextAlign.Center
           )
           Text(
             text = "v${BuildConfig.VERSION_NAME}",
             style = MaterialTheme.typography.caption3,
-            color = GlassColors.TextSecondary,
+            color = palette.onSurfaceVariant,
             textAlign = TextAlign.Center
           )
         }
@@ -167,7 +164,7 @@ fun ConversationsScreen(
                   Text(
                     text = "$prefix${conversation.title}$suffix",
                     style = MaterialTheme.typography.caption1.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = palette.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -175,7 +172,7 @@ fun ConversationsScreen(
                   Text(
                     text = formatShortAge(conversation.lastAt),
                     style = MaterialTheme.typography.caption3.copy(fontWeight = FontWeight.SemiBold),
-                    color = GlassColors.AccentCyan,
+                    color = palette.primary,
                     modifier = Modifier.padding(start = 4.dp)
                   )
                 }
@@ -186,7 +183,7 @@ fun ConversationsScreen(
                     conversation.lastBody
                   },
                   style = MaterialTheme.typography.body2,
-                  color = Color(0xFFD6E0F5),
+                  color = palette.onSurfaceVariant,
                   maxLines = 1,
                   overflow = TextOverflow.Ellipsis,
                   modifier = Modifier.padding(top = 1.dp)
@@ -228,7 +225,7 @@ fun ConversationsScreen(
               Icon(
                 painter = painterResource(R.drawable.ic_refresh),
                 contentDescription = stringResource(R.string.conversations_check),
-                tint = Color.White,
+                tint = palette.onSurface,
                 modifier = Modifier.size(20.dp)
               )
             }
@@ -240,30 +237,25 @@ fun ConversationsScreen(
               .liquidGlassSurface(shape = CircleShape)
               .clickable(onClick = onNewMessage)
           ) {
-            Text("＋", style = MaterialTheme.typography.title3, color = Color.White)
+            Text("＋", style = MaterialTheme.typography.title3, color = palette.onSurface)
           }
         }
       }
 
-      // Clearance so scrolled content never hides behind the floating Settings gear
+      // Clearance so scrolled content never hides behind the Material 3 Expressive EdgeButton
       item { Spacer(modifier = Modifier.height(52.dp)) }
     }
 
-    // Floating glowing blue Liquid Glass Settings button anchored at bottom center
-    Box(
-      contentAlignment = Alignment.Center,
-      modifier = Modifier
-        .align(Alignment.BottomCenter)
-        .padding(bottom = 10.dp)
-        .size(46.dp)
-        .liquidBlueGlowCircle()
-        .clickable(onClick = onOpenSettings)
+    // Material 3 Expressive curved EdgeButton hugging the bottom watch bezel
+    androidx.wear.compose.material3.EdgeButton(
+      onClick = onOpenSettings,
+      modifier = Modifier.align(Alignment.BottomCenter)
     ) {
       Icon(
         painter = painterResource(R.drawable.ic_settings),
         contentDescription = stringResource(R.string.conversations_settings),
-        tint = Color.White,
-        modifier = Modifier.size(22.dp)
+        tint = palette.onPrimary,
+        modifier = Modifier.size(20.dp)
       )
     }
 
