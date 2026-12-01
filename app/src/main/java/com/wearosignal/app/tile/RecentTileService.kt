@@ -8,7 +8,7 @@ import androidx.wear.protolayout.DimensionBuilders.expand
 import androidx.wear.protolayout.DimensionBuilders.sp
 import androidx.wear.protolayout.LayoutElementBuilders
 import androidx.wear.protolayout.LayoutElementBuilders.FONT_WEIGHT_BOLD
-import androidx.wear.protolayout.LayoutElementBuilders.TEXT_OVERFLOW_ELLIPSIZE_END
+import androidx.wear.protolayout.LayoutElementBuilders.TEXT_OVERFLOW_ELLIPSIZE
 import androidx.wear.protolayout.ModifiersBuilders
 import androidx.wear.protolayout.ResourceBuilders
 import androidx.wear.protolayout.TimelineBuilders
@@ -135,7 +135,7 @@ class RecentTileService : TileService() {
     return LayoutElementBuilders.Text.Builder()
       .setText(value)
       .setMaxLines(1)
-      .setOverflow(TEXT_OVERFLOW_ELLIPSIZE_END)
+      .setOverflow(TEXT_OVERFLOW_ELLIPSIZE)
       .setFontStyle(fontStyle.build())
       .build()
   }

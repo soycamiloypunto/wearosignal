@@ -9,6 +9,11 @@
 # Keep our own Wire-generated protobuf classes
 -keep class com.wearosignal.app.protos.** { *; }
 
+# Keep SQLCipher JNI classes, native methods, and database internals intact under R8
+-keep class net.zetetic.database.** { *; }
+-keep class net.zetetic.database.sqlcipher.** { *; }
+-dontwarn net.zetetic.database.**
+
 # Keep Room, WorkManager, Startup, and ViewModel reflection constructors under R8 fullMode
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
 -keep class androidx.work.impl.WorkDatabase_Impl { *; }

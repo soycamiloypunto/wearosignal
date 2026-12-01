@@ -2,7 +2,7 @@ package com.wearosignal.app.contacts
 
 import android.content.ContentValues
 import android.content.Context
-import android.database.sqlite.SQLiteDatabase
+import net.zetetic.database.sqlcipher.SQLiteDatabase
 import com.wearosignal.app.AppDeps
 import org.signal.core.models.ServiceId
 import org.signal.core.util.logging.Log

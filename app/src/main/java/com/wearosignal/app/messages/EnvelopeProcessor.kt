@@ -323,7 +323,7 @@ class EnvelopeProcessor(private val messages: MessagesRepository) {
       if (sender != null) {
         db.execSQL(
           "UPDATE messages SET seen_at = ? WHERE from_self = 0 AND seen_at = 0 AND sent_at = ? AND sender_aci = ?",
-          arrayOf(now, timestamp, sender.toString())
+          arrayOf<Any>(now, timestamp, sender.toString())
         )
       } else {
         db.execSQL(
@@ -381,9 +381,9 @@ class EnvelopeProcessor(private val messages: MessagesRepository) {
     }
     val inserted = db.insertWithOnConflict("groups", null, values, android.database.sqlite.SQLiteDatabase.CONFLICT_IGNORE)
     if (inserted == -1L) {
-      db.execSQL("UPDATE groups SET revision = MAX(revision, ?) WHERE group_id = ?", arrayOf(revision, groupId))
+      db.execSQL("UPDATE groups SET revision = MAX(revision, ?) WHERE group_id = ?", arrayOf<Any>(revision, groupId))
     } else {
-      db.execSQL("UPDATE groups SET revision = ? WHERE group_id = ?", arrayOf(revision, groupId))
+      db.execSQL("UPDATE groups SET revision = ? WHERE group_id = ?", arrayOf<Any>(revision, groupId))
     }
     return groupId
   }

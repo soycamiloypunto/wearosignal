@@ -112,7 +112,7 @@ class WatchProtocolStore(
   override fun markAllOneTimeEcPreKeysStaleIfNecessary(staleTime: Long) {
     db.writableDatabase.execSQL(
       "UPDATE one_time_prekeys SET stale_at = ? WHERE account = ? AND stale_at = 0",
-      arrayOf(staleTime, accountId)
+      arrayOf<Any>(staleTime, accountId)
     )
   }
 
@@ -123,7 +123,7 @@ class WatchProtocolStore(
         SELECT key_id FROM one_time_prekeys WHERE account = ?1 ORDER BY key_id DESC LIMIT ?3
       )
       """,
-      arrayOf(accountId, threshold, minCount)
+      arrayOf<Any>(accountId, threshold, minCount)
     )
   }
 
@@ -345,7 +345,7 @@ class WatchProtocolStore(
   override fun markAllOneTimeKyberPreKeysStaleIfNecessary(staleTime: Long) {
     db.writableDatabase.execSQL(
       "UPDATE kyber_prekeys SET stale_at = ? WHERE account = ? AND stale_at = 0 AND is_last_resort = 0",
-      arrayOf(staleTime, accountId)
+      arrayOf<Any>(staleTime, accountId)
     )
   }
 
@@ -356,7 +356,7 @@ class WatchProtocolStore(
         SELECT key_id FROM kyber_prekeys WHERE account = ?1 AND is_last_resort = 0 ORDER BY key_id DESC LIMIT ?3
       )
       """,
-      arrayOf(accountId, threshold, minCount)
+      arrayOf<Any>(accountId, threshold, minCount)
     )
   }
 

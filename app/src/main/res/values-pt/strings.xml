@@ -89,4 +89,10 @@
     <string name="chat_settings_notify">Notificações</string>
     <string name="chat_settings_show_sender">Mostrar remetente</string>
     <string name="chat_settings_show_message">Mostrar mensagem</string>
+    <string name="pairing_instructions_title">No Signal no seu celular:</string>
+    <string name="pairing_instructions_steps">Configurações → Dispositivos conectados → Vincular</string>
+    <string name="safety_number_title">Número de segurança</string>
+    <string name="safety_number_subtitle">Verificar criptografia</string>
+    <string name="safety_number_hint">Compare estes dígitos com o celular do seu contato para verificar a criptografia.</string>
+    <string name="safety_number_unavailable">Envie ou receba uma mensagem primeiro para gerar o número de segurança.</string>
 </resources>

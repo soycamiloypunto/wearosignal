@@ -89,4 +89,10 @@
     <string name="chat_settings_notify">Notifications</string>
     <string name="chat_settings_show_sender">Afficher l\'expéditeur</string>
     <string name="chat_settings_show_message">Afficher le message</string>
+    <string name="pairing_instructions_title">Dans Signal sur votre téléphone :</string>
+    <string name="pairing_instructions_steps">Paramètres → Appareils associés → Associer</string>
+    <string name="safety_number_title">Numéro de sécurité</string>
+    <string name="safety_number_subtitle">Vérifier le chiffrement</string>
+    <string name="safety_number_hint">Comparez ces chiffres avec le téléphone de votre contact pour vérifier le chiffrement.</string>
+    <string name="safety_number_unavailable">Envoyez ou recevez d\'abord un message pour générer le numéro de sécurité.</string>
 </resources>

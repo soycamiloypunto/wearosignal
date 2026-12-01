@@ -89,4 +89,10 @@
     <string name="chat_settings_notify">Chat notifications</string>
     <string name="chat_settings_show_sender">Show sender</string>
     <string name="chat_settings_show_message">Show message</string>
+    <string name="pairing_instructions_title">In Signal on your phone:</string>
+    <string name="pairing_instructions_steps">Settings → Linked devices → Link new device</string>
+    <string name="safety_number_title">Safety number</string>
+    <string name="safety_number_subtitle">Verify end-to-end encryption</string>
+    <string name="safety_number_hint">Compare these digits with your contact\'s phone to verify encryption.</string>
+    <string name="safety_number_unavailable">Send or receive a message first to generate the safety number.</string>
 </resources>

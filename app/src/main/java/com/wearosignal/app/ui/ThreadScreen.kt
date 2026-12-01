@@ -401,6 +401,17 @@ private fun ChatSettingsOverlay(
   var notifyEnabled by remember(peer) { mutableStateOf(!account.isChatMuted(peer)) }
   var showSender by remember(peer) { mutableStateOf(account.showSenderForChat(peer)) }
   var showMessage by remember(peer) { mutableStateOf(account.showMessageForChat(peer)) }
+  var showingSafetyNumber by remember(peer) { mutableStateOf(false) }
+  val isDirectChat = remember(peer) { org.signal.core.models.ServiceId.parseOrNull(peer) != null }
+
+  if (showingSafetyNumber) {
+    SafetyNumberOverlay(
+      peer = peer,
+      chatTitle = chatTitle,
+      onDismiss = { showingSafetyNumber = false }
+    )
+    return
+  }
 
   Box(
     modifier = Modifier
@@ -460,6 +471,32 @@ private fun ChatSettingsOverlay(
           )
         }
       }
+      if (isDirectChat) {
+        item {
+          Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 6.dp, vertical = 3.dp)
+              .liquidGlassSurface(RoundedCornerShape(20.dp), pinned = true)
+              .clickable { showingSafetyNumber = true }
+              .padding(horizontal = 12.dp, vertical = 10.dp)
+          ) {
+            Text(
+              text = "🔒 ${stringResource(R.string.safety_number_title)}",
+              style = MaterialTheme.typography.caption1,
+              color = Color.White,
+              textAlign = TextAlign.Center
+            )
+            Text(
+              text = stringResource(R.string.safety_number_subtitle),
+              style = MaterialTheme.typography.caption3,
+              color = GlassColors.AccentCyan,
+              textAlign = TextAlign.Center
+            )
+          }
+        }
+      }
       item {
         Box(
           contentAlignment = Alignment.Center,
@@ -469,6 +506,110 @@ private fun ChatSettingsOverlay(
             contentAlignment = Alignment.Center,
             modifier = Modifier
               .size(42.dp)
+              .liquidBlueGlowCircle()
+              .clickable(onClick = onDismiss)
+          ) {
+            Text("✓", style = MaterialTheme.typography.title3, color = Color.White)
+          }
+        }
+      }
+    }
+  }
+}
+
+/** Full-screen Liquid Glass Signal Safety Number viewer for 1:1 chats. */
+@Composable
+private fun SafetyNumberOverlay(
+  peer: String,
+  chatTitle: String,
+  onDismiss: () -> Unit
+) {
+  val rows = remember(peer) {
+    runCatching { com.wearosignal.app.crypto.SafetyNumberHelper.computeFormattedSafetyNumber(peer) }.getOrNull()
+  }
+
+  Box(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(Color(0xF5050811))
+  ) {
+    ScalingLazyColumn(modifier = Modifier.fillMaxSize()) {
+      item {
+        Column(
+          horizontalAlignment = Alignment.CenterHorizontally,
+          modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp)
+        ) {
+          Text(
+            text = "🔒 ${stringResource(R.string.safety_number_title)}",
+            style = MaterialTheme.typography.caption1,
+            color = Color.White,
+            textAlign = TextAlign.Center
+          )
+          Text(
+            text = chatTitle,
+            style = MaterialTheme.typography.caption3,
+            color = GlassColors.AccentCyan,
+            maxLines = 1,
+            textAlign = TextAlign.Center
+          )
+        }
+      }
+      if (rows != null) {
+        item {
+          Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 6.dp, vertical = 4.dp)
+              .liquidGlassSurface(RoundedCornerShape(18.dp), pinned = true)
+              .padding(horizontal = 10.dp, vertical = 10.dp)
+          ) {
+            rows.forEach { line ->
+              Text(
+                text = line,
+                style = MaterialTheme.typography.caption2.copy(
+                  fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                ),
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(vertical = 2.dp)
+              )
+            }
+          }
+        }
+        item {
+          Text(
+            text = stringResource(R.string.safety_number_hint),
+            style = MaterialTheme.typography.caption3,
+            color = GlassColors.TextSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+          )
+        }
+      } else {
+        item {
+          Text(
+            text = stringResource(R.string.safety_number_unavailable),
+            style = MaterialTheme.typography.caption2,
+            color = GlassColors.TextSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 12.dp, vertical = 10.dp)
+              .liquidGlassSurface(RoundedCornerShape(16.dp))
+              .padding(12.dp)
+          )
+        }
+      }
+      item {
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 14.dp)
+        ) {
+          Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+              .size(40.dp)
               .liquidBlueGlowCircle()
               .clickable(onClick = onDismiss)
           ) {

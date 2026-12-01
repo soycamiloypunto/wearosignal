@@ -89,4 +89,10 @@
     <string name="chat_settings_notify">Notifiche</string>
     <string name="chat_settings_show_sender">Mostra mittente</string>
     <string name="chat_settings_show_message">Mostra messaggio</string>
+    <string name="pairing_instructions_title">Su Signal sul tuo telefono:</string>
+    <string name="pairing_instructions_steps">Impostazioni → Dispositivi collegati → Collega</string>
+    <string name="safety_number_title">Numero di sicurezza</string>
+    <string name="safety_number_subtitle">Verifica cifratura E2E</string>
+    <string name="safety_number_hint">Confronta queste cifre con il telefono del contatto per verificare la cifratura.</string>
+    <string name="safety_number_unavailable">Invia o ricevi prima un messaggio per generare il numero di sicurezza.</string>
 </resources>
