@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WearOSignal</string>
+    <string name="tile_label">WearOSignal</string>
+    <string name="complication_label">WearOSignal ungelesen</string>
+
+    <!-- Pairing -->
+    <string name="pairing_qr_description">Kopplungs-QR-Code</string>
+    <string name="pairing_linking">Wird gekoppelt…</string>
+    <string name="pairing_retry">Erneut versuchen</string>
+    <string name="pairing_hint">In Signal scannen → Gekoppelte Geräte</string>
+
+    <!-- Conversations -->
+    <string name="conversations_check">Nachrichten prüfen</string>
+    <string name="conversations_checking">Wird geprüft…</string>
+    <string name="conversations_empty">Noch keine Chats</string>
+    <string name="conversations_load_more">Mehr laden</string>
+    <string name="conversations_new_message">Neue Nachricht</string>
+    <string name="conversations_settings">Einstellungen</string>
+    <string name="conversations_pin">Chat anpinnen</string>
+    <string name="conversations_unpin">Chat lösen</string>
+    <string name="conversations_pin_limit">Max. 3 angepinnte Chats</string>
+    <string name="conversations_delete">Chat löschen</string>
+    <string name="conversations_delete_confirm">Zum Löschen erneut tippen</string>
+
+    <!-- Thread -->
+    <string name="thread_reply">Antworten</string>
+    <string name="thread_message_label">Nachricht an %1$s</string>
+    <string name="thread_react_label">Mit Emoji reagieren</string>
+    <string name="thread_emoji_label">Emoji senden</string>
+    <string name="thread_voice_recording">Aufnahme…</string>
+    <string name="thread_voice_sending">Sprachnachricht wird gesendet…</string>
+    <string name="thread_voice_mic_needed">Mikrofonberechtigung nötig</string>
+    <string name="thread_audio_play">▶ Audio</string>
+    <string name="thread_audio_stop">⏹ Stopp</string>
+    <string name="thread_video_play">▶ Video</string>
+    <string name="thread_emoji_edit_hint">Feld zum Ändern antippen</string>
+    <string name="thread_emoji_pick_favorite">Lieblings-Emoji wählen</string>
+    <string name="thread_quick_edit">Schnellantworten bearbeiten</string>
+    <string name="thread_quick_done">Fertig</string>
+    <string name="thread_quick_edit_label">Schnellantwort bearbeiten</string>
+    <string name="thread_delete_for_me">Für mich löschen</string>
+    <string name="thread_delete_for_all">Für alle löschen</string>
+
+    <!-- Compose -->
+    <string name="compose_title">Neue Nachricht</string>
+    <string name="compose_on_signal">Auf Signal</string>
+    <string name="compose_without_signal">Nicht auf Signal</string>
+    <string name="compose_refresh">Kontakte aktualisieren</string>
+    <string name="compose_refreshing">Wird aktualisiert…</string>
+    <string name="compose_looking_up">Kontakte werden gesucht…</string>
+    <string name="compose_no_contacts">Keine Kontakte auf der Uhr</string>
+    <string name="compose_none_on_signal">%1$d Nummern gelesen, keine auf Signal</string>
+    <string name="compose_found_on_signal">%1$d von %2$d auf Signal</string>
+    <string name="compose_rate_limited">Limit erreicht — in %1$ds erneut</string>
+    <string name="compose_permission_needed">Kontaktberechtigung nötig</string>
+
+    <!-- Settings / Status -->
+    <string name="status_not_linked">Nicht gekoppelt</string>
+    <string name="status_never_polled">Nie synchronisiert</string>
+    <string name="status_last_poll">Zuletzt: %1$s</string>
+    <string name="status_notifications_on">Benachrichtigungen: ein</string>
+    <string name="status_notifications_off">Benachrichtigungen: aus</string>
+    <string name="status_polls_every">Prüft alle %1$d Min.</string>
+    <string name="status_phone_forwards">Nur Weiterleitung vom Handy</string>
+    <string name="status_interval">Intervall: %1$d Min.</string>
+    <string name="status_read_receipts_on">Lesebestätigungen: ein</string>
+    <string name="status_read_receipts_off">Lesebestätigungen: aus</string>
+    <string name="status_read_receipts_on_desc">Absender sehen Lesestatus</string>
+    <string name="status_read_receipts_off_desc">Nur mit Handy synchronisiert</string>
+    <string name="status_lockscreen_private">Sperrbildschirm: Privat</string>
+    <string name="status_lockscreen_show">Sperrbildschirm: Alles zeigen</string>
+    <string name="status_lockscreen_private_desc">Verbirgt Name &amp; Nachricht</string>
+    <string name="status_lockscreen_show_desc">Zeigt Vorschau im Sperrmodus</string>
+    <string name="status_phone_auto">Handy: Auto</string>
+    <string name="status_phone_connected">Handy: verbunden</string>
+    <string name="status_phone_away">Handy: nicht in Reichweite</string>
+    <string name="status_notifications">Benachrichtigungen</string>
+    <string name="status_read_receipts">Lesebestätigungen</string>
+    <string name="status_lockscreen">Privater Sperrschirm</string>
+    <string name="status_clear_chats">Alle Chats leeren</string>
+    <string name="status_clear_chats_confirm">Zum Leeren erneut tippen</string>
+    <string name="status_clear_chats_desc">Löscht Nachrichten auf der Uhr</string>
+    <string name="status_unlink">Uhr entkoppeln</string>
+    <string name="status_unlink_confirm">Zum Entkoppeln erneut tippen</string>
+    <string name="status_unlink_desc">Löscht lokale Chats &amp; Schlüssel</string>
+    <string name="status_about">Entwickelt von Cristian Camilo\nInoffizieller Signal-Client • AGPLv3</string>
+    <string name="chat_settings_title">Chat-Einstellungen</string>
+    <string name="chat_settings_notify">Benachrichtigungen</string>
+    <string name="chat_settings_show_sender">Absender anzeigen</string>
+    <string name="chat_settings_show_message">Nachricht anzeigen</string>
+    <string name="pairing_instructions_title">In Signal auf deinem Handy:</string>
+    <string name="pairing_instructions_steps">Einstellungen → Gekoppelte Geräte → Neues Gerät koppeln</string>
+    <string name="safety_number_title">Sicherheitsnummer</string>
+    <string name="safety_number_subtitle">E2E-Verschlüsselung prüfen</string>
+    <string name="safety_number_hint">Vergleiche diese Ziffern mit dem Handy deines Kontakts.</string>
+    <string name="safety_number_unavailable">Sende oder empfange zuerst eine Nachricht, um die Sicherheitsnummer zu erstellen.</string>
+    <string name="status_theme">Design</string>
+    <string name="status_theme_auto">Auto</string>
+    <string name="status_theme_dark">Dunkel</string>
+    <string name="status_theme_light">Hell</string>
+    <string name="conversations_new_chat">Neuer Chat</string>
+    <string name="thread_share_location">Standort senden</string>
+    <string name="thread_location_sending">Standort wird ermittelt…</string>
+    <string name="thread_location_error">Standort nicht verfügbar</string>
+    <string name="thread_recent_stickers">Letzte Sticker</string>
+    <string name="thread_most_used_emojis">Meistgenutzt</string>
+</resources>
