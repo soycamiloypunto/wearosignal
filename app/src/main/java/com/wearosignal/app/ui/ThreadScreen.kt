@@ -84,14 +84,18 @@ fun ThreadScreen(
   messages: List<MessageRow>,
   favoriteEmojis: List<String>,
   quickReplies: List<String>,
+  recentStickers: List<com.wearosignal.app.messages.MessagesRepository.RecentSticker> = emptyList(),
   polling: Boolean,
   pollProgress: String?,
   pollStatus: String?,
   sendingVoice: Boolean = false,
+  sharingLocation: Boolean = false,
   onPoll: () -> Unit,
   onReply: () -> Unit,
   onSendEmoji: (String) -> Unit,
-  onReplaceFavoriteEmoji: (Int) -> Unit,
+  onReplaceFavoriteEmoji: (Int) -> Unit = {},
+  onSendSticker: (com.wearosignal.app.messages.MessagesRepository.RecentSticker) -> Unit = {},
+  onShareLocation: () -> Unit = {},
   onSendQuickReply: (String) -> Unit,
   onEditQuickReply: (Int) -> Unit,
   onSendVoiceNote: (File) -> Unit,
@@ -101,6 +105,7 @@ fun ThreadScreen(
   onDeleteForEveryone: (MessageRow) -> Unit = {}
 ) {
   val context = LocalContext.current
+  val palette = LocalExpressivePalette.current
   // items: title + messages + reply bar; messages load asynchronously,
   // so scroll to the latest when they arrive rather than at creation
   val listState = rememberScalingLazyListState()
@@ -199,36 +204,37 @@ fun ThreadScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-              .liquidGlassSurface(shape = RoundedCornerShape(30.dp))
+              .liquidGlassSurface(shape = RoundedCornerShape(999.dp))
               .padding(horizontal = 8.dp, vertical = 5.dp)
           ) {
+            // Option B Ultra Minimalista: ＋ opens Most-Used Emojis, Recent Stickers & Share Location
             Box(
               contentAlignment = Alignment.Center,
               modifier = Modifier
                 .size(38.dp)
                 .clip(androidx.compose.foundation.shape.CircleShape)
-                .background(Color(0x26FFFFFF))
+                .background(palette.surfaceContainerHigh)
                 .clickable { showEmojiPicker = true }
             ) {
-              Icon(
-                painter = painterResource(R.drawable.ic_emoji),
-                contentDescription = stringResource(R.string.thread_emoji_label),
-                tint = Color.White,
-                modifier = Modifier.size(20.dp)
+              Text(
+                text = "＋",
+                style = MaterialTheme.typography.title3,
+                color = palette.onSurface
               )
             }
-            // Exalted blue glowing Microphone button in center
+            // Primary Material 3 Expressive Microphone button in center
             Box(
               contentAlignment = Alignment.Center,
               modifier = Modifier
                 .size(46.dp)
-                .liquidBlueGlowCircle()
+                .clip(RoundedCornerShape(16.dp))
+                .background(palette.primary)
                 .clickable(enabled = !sendingVoice) { startVoiceRecording() }
             ) {
               Icon(
                 painter = painterResource(R.drawable.ic_mic),
                 contentDescription = stringResource(R.string.thread_voice_recording),
-                tint = Color.White,
+                tint = palette.onPrimary,
                 modifier = Modifier.size(22.dp)
               )
             }
@@ -237,53 +243,14 @@ fun ThreadScreen(
               modifier = Modifier
                 .size(38.dp)
                 .clip(androidx.compose.foundation.shape.CircleShape)
-                .background(Color(0x26FFFFFF))
+                .background(palette.surfaceContainerHigh)
                 .clickable(onClick = onReply)
             ) {
               Icon(
                 painter = painterResource(R.drawable.ic_keyboard),
                 contentDescription = stringResource(R.string.thread_reply),
-                tint = Color.White,
+                tint = palette.onSurface,
                 modifier = Modifier.size(20.dp)
-              )
-            }
-          }
-
-          Spacer(modifier = Modifier.size(6.dp))
-          Row(
-            horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
-          ) {
-            Box(
-              contentAlignment = Alignment.Center,
-              modifier = Modifier
-                .size(34.dp)
-                .liquidGlassSurface(shape = androidx.compose.foundation.shape.CircleShape)
-                .clickable(enabled = !polling, onClick = onPoll)
-            ) {
-              if (polling) {
-                CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-              } else {
-                Icon(
-                  painter = painterResource(R.drawable.ic_refresh),
-                  contentDescription = stringResource(R.string.conversations_check),
-                  tint = GlassColors.TextSecondary,
-                  modifier = Modifier.size(16.dp)
-                )
-              }
-            }
-            Box(
-              contentAlignment = Alignment.Center,
-              modifier = Modifier
-                .size(34.dp)
-                .liquidGlassSurface(shape = androidx.compose.foundation.shape.CircleShape)
-                .clickable { showChatSettings = true }
-            ) {
-              Icon(
-                painter = painterResource(R.drawable.ic_settings),
-                contentDescription = stringResource(R.string.chat_settings_title),
-                tint = Color.White,
-                modifier = Modifier.size(17.dp)
               )
             }
           }
@@ -314,7 +281,22 @@ fun ThreadScreen(
           },
           onClick = { editingQuickReplies = !editingQuickReplies },
           colors = ChipDefaults.secondaryChipColors(),
-          modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp)
+          modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 52.dp)
+        )
+      }
+    }
+
+    // Option B Ultra Minimalista: curved Material 3 Expressive EdgeButton for Per-Chat Settings
+    if (!showVoiceRecorder && !showEmojiPicker && !showChatSettings && playingVideoPath == null && reactingTo == null) {
+      androidx.wear.compose.material3.EdgeButton(
+        onClick = { showChatSettings = true },
+        modifier = Modifier.align(Alignment.BottomCenter)
+      ) {
+        Icon(
+          painter = painterResource(R.drawable.ic_settings),
+          contentDescription = stringResource(R.string.chat_settings_title),
+          tint = palette.onPrimary,
+          modifier = Modifier.size(20.dp)
         )
       }
     }
@@ -330,14 +312,21 @@ fun ThreadScreen(
     }
 
     if (showEmojiPicker) {
-      QuickEmojiOverlay(
-        favorites = favoriteEmojis,
-        onPick = { emoji ->
+      ChatActionHubOverlay(
+        topEmojis = favoriteEmojis,
+        recentStickers = recentStickers,
+        sharingLocation = sharingLocation,
+        onPickEmoji = { emoji ->
           showEmojiPicker = false
           onSendEmoji(emoji)
         },
-        onReplaceFavorite = { slotIndex ->
-          onReplaceFavoriteEmoji(slotIndex)
+        onPickSticker = { sticker ->
+          showEmojiPicker = false
+          onSendSticker(sticker)
+        },
+        onShareLocation = {
+          showEmojiPicker = false
+          onShareLocation()
         },
         onDismiss = { showEmojiPicker = false }
       )
@@ -360,6 +349,7 @@ fun ThreadScreen(
 
     reactingTo?.let { message ->
       ReactionPalette(
+        quickEmojis = favoriteEmojis.take(6).ifEmpty { REACTION_EMOJIS },
         myReaction = message.myReaction,
         canDeleteForAll = message.fromSelf,
         onPick = { emoji ->
@@ -621,8 +611,136 @@ private fun SafetyNumberOverlay(
   }
 }
 
+/**
+ * Full-screen Material 3 Expressive Action Hub opened by tapping ＋ in the chat dock:
+ * - Share current watch GPS location (📍)
+ * - Auto-learned most-used emojis on the watch
+ * - Recently received stickers ready to re-send in 1 tap
+ */
+@Composable
+private fun ChatActionHubOverlay(
+  topEmojis: List<String>,
+  recentStickers: List<com.wearosignal.app.messages.MessagesRepository.RecentSticker>,
+  sharingLocation: Boolean,
+  onPickEmoji: (String) -> Unit,
+  onPickSticker: (com.wearosignal.app.messages.MessagesRepository.RecentSticker) -> Unit,
+  onShareLocation: () -> Unit,
+  onDismiss: () -> Unit
+) {
+  val palette = LocalExpressivePalette.current
+  Box(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(palette.background.copy(alpha = 0.96f))
+  ) {
+    ScalingLazyColumn(modifier = Modifier.fillMaxSize()) {
+      item {
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .liquidGlassSurface(RoundedCornerShape(999.dp), pinned = true)
+            .clickable(enabled = !sharingLocation, onClick = onShareLocation)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+        ) {
+          Text(
+            text = if (sharingLocation) {
+              "📍 ${stringResource(R.string.thread_location_sending)}"
+            } else {
+              "📍 ${stringResource(R.string.thread_share_location)}"
+            },
+            style = MaterialTheme.typography.caption1,
+            color = palette.primary,
+            textAlign = TextAlign.Center
+          )
+        }
+      }
+      item {
+        Text(
+          text = stringResource(R.string.thread_most_used_emojis),
+          style = MaterialTheme.typography.caption3,
+          color = palette.onSurfaceVariant,
+          textAlign = TextAlign.Center,
+          modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp)
+        )
+      }
+      item {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+          topEmojis.take(9).chunked(3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
+              row.forEach { emoji ->
+                PaletteButton(
+                  label = emoji,
+                  highlighted = false,
+                  onClick = { onPickEmoji(emoji) }
+                )
+              }
+            }
+          }
+        }
+      }
+      if (recentStickers.isNotEmpty()) {
+        item {
+          Text(
+            text = stringResource(R.string.thread_recent_stickers),
+            style = MaterialTheme.typography.caption3,
+            color = palette.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp)
+          )
+        }
+        items(recentStickers.chunked(3).size) { rowIdx ->
+          val row = recentStickers.chunked(3)[rowIdx]
+          Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)
+          ) {
+            row.forEach { sticker ->
+              val bmp = remember(sticker.path) { BitmapFactory.decodeFile(sticker.path) }
+              if (bmp != null) {
+                Box(
+                  contentAlignment = Alignment.Center,
+                  modifier = Modifier
+                    .size(48.dp)
+                    .liquidGlassSurface(RoundedCornerShape(14.dp))
+                    .clickable { onPickSticker(sticker) }
+                    .padding(4.dp)
+                ) {
+                  Image(
+                    bitmap = bmp.asImageBitmap(),
+                    contentDescription = "Sticker",
+                    modifier = Modifier.fillMaxSize()
+                  )
+                }
+              }
+            }
+          }
+        }
+      }
+      item {
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 14.dp)
+        ) {
+          Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+              .size(38.dp)
+              .liquidBlueGlowCircle()
+              .clickable(onClick = onDismiss)
+          ) {
+            Text("✕", style = MaterialTheme.typography.caption1, color = palette.onPrimary)
+          }
+        }
+      }
+    }
+  }
+}
+
 @Composable
 private fun ReactionPalette(
+  quickEmojis: List<String>,
   myReaction: String?,
   canDeleteForAll: Boolean,
   onPick: (String) -> Unit,
@@ -636,7 +754,7 @@ private fun ReactionPalette(
     contentAlignment = Alignment.Center
   ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 12.dp)) {
-      REACTION_EMOJIS.chunked(3).forEach { rowEmojis ->
+      quickEmojis.chunked(3).forEach { rowEmojis ->
         Row {
           rowEmojis.forEach { emoji ->
             PaletteButton(
@@ -648,7 +766,7 @@ private fun ReactionPalette(
         }
       }
       Row {
-        if (myReaction != null && myReaction !in REACTION_EMOJIS) {
+        if (myReaction != null && myReaction !in quickEmojis) {
           PaletteButton(label = myReaction, highlighted = true, onClick = { onPick(myReaction) })
         }
         PaletteButton(label = "＋", highlighted = false, onClick = onPickCustom)

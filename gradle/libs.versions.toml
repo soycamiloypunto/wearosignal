@@ -44,6 +44,7 @@ wear-compose-foundation = { module = "androidx.wear.compose:compose-foundation",
 wear-compose-navigation = { module = "androidx.wear.compose:compose-navigation", version.ref = "wear-compose" }
 wear-input = "androidx.wear:wear-input:1.1.0"
 playservices-wearable = "com.google.android.gms:play-services-wearable:19.0.0"
+playservices-location = "com.google.android.gms:play-services-location:21.3.0"
 zxing-core = "com.google.zxing:core:3.5.3"
 work-runtime = "androidx.work:work-runtime-ktx:2.10.5"
 wear-tiles = "androidx.wear.tiles:tiles:1.4.0"

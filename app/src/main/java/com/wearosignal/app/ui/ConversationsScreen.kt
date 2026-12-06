@@ -205,40 +205,24 @@ fun ConversationsScreen(
         }
       }
 
-      // Frosted quick actions (Sync & New message) — Settings floats at bottom center
+      // Option A (M3 Wear OS 6): full-width tonal "New chat" pill — sync is automatic (manual backup in Settings)
       item {
-        Row(
-          horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-          verticalAlignment = Alignment.CenterVertically,
-          modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp)
+            .liquidGlassSurface(shape = RoundedCornerShape(999.dp), pinned = true)
+            .clickable(onClick = onNewMessage)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
-          Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-              .size(44.dp)
-              .liquidGlassSurface(shape = CircleShape)
-              .clickable(enabled = !polling, onClick = onPoll)
-          ) {
-            if (polling) {
-              CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-            } else {
-              Icon(
-                painter = painterResource(R.drawable.ic_refresh),
-                contentDescription = stringResource(R.string.conversations_check),
-                tint = palette.onSurface,
-                modifier = Modifier.size(20.dp)
-              )
-            }
-          }
-          Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-              .size(44.dp)
-              .liquidGlassSurface(shape = CircleShape)
-              .clickable(onClick = onNewMessage)
-          ) {
-            Text("＋", style = MaterialTheme.typography.title3, color = palette.onSurface)
-          }
+          Text(
+            text = "＋ ${stringResource(R.string.conversations_new_chat)}",
+            style = MaterialTheme.typography.caption1.copy(fontWeight = FontWeight.Bold),
+            color = palette.primary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
         }
       }
 

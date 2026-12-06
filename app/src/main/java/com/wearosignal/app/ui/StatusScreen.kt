@@ -58,7 +58,8 @@ import java.util.Date
 @Composable
 fun StatusScreen(
   onChatsCleared: () -> Unit = {},
-  onUnlinked: () -> Unit = {}
+  onUnlinked: () -> Unit = {},
+  onSyncNow: () -> Unit = {}
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -108,6 +109,26 @@ fun StatusScreen(
             },
             style = MaterialTheme.typography.caption3,
             color = palette.onSurfaceVariant,
+            textAlign = TextAlign.Center
+          )
+        }
+      }
+
+      // Manual sync backup inside Settings (home & chat sync automatically)
+      item {
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 6.dp, vertical = 3.dp)
+            .liquidGlassSurface(RoundedCornerShape(999.dp), pinned = true)
+            .clickable(onClick = onSyncNow)
+            .padding(horizontal = 12.dp, vertical = 9.dp)
+        ) {
+          Text(
+            text = "⟳ ${stringResource(R.string.conversations_check)}",
+            style = MaterialTheme.typography.caption1.copy(fontWeight = FontWeight.Bold),
+            color = palette.primary,
             textAlign = TextAlign.Center
           )
         }

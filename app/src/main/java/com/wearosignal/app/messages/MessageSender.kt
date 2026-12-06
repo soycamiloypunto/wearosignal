@@ -182,6 +182,124 @@ object MessageSender {
   }
 
   /**
+   * Re-sends a locally cached recent sticker file to [peer] (1:1 or group) via Signal CDN V4
+   * and emits a sync transcript to our other devices.
+   */
+  fun sendStickerFile(peer: String, isGroup: Boolean, file: File, contentType: String = "image/webp"): Result {
+    if (!AppDeps.account.isLinked) return Result.Failure("Not linked")
+    if (!file.exists() || file.length() == 0L) return Result.Failure("Missing sticker")
+
+    val now = System.currentTimeMillis()
+    val webSocket = AppDeps.net.authWebSocket
+    return try {
+      webSocket.connect()
+      val paddedLength = PaddingInputStream.getPaddedSize(file.length())
+      val ciphertextLength = AttachmentCipherStreamUtil.getCiphertextLength(paddedLength)
+      val formRequest = WebSocketRequestMessage.get("/v4/attachments/form/upload?uploadLength=$ciphertextLength")
+      val uploadForm = NetworkResult.fromWebSocketRequest(webSocket, formRequest, AttachmentUploadForm::class)
+        .successOrThrow()
+      val uploadSpec = AppDeps.net.authPushServiceSocket.getResumableUploadSpec(uploadForm)
+      val pointer = file.inputStream().use { stream ->
+        val attachmentStream = SignalServiceAttachment.newStreamBuilder()
+          .withStream(stream)
+          .withContentType(contentType)
+          .withLength(file.length())
+          .withUploadTimestamp(now)
+          .withResumableUploadSpec(uploadSpec)
+          .build()
+        AppDeps.net.messageSender.uploadAttachment(attachmentStream)
+      }
+
+      val expireTimer = AppDeps.messages.getPeerExpireTimer(peer)
+      val delivered = if (isGroup) {
+        val (masterKeyBytes, revision) = AppDeps.database.readableDatabase.rawQuery(
+          "SELECT master_key, revision FROM groups WHERE group_id = ?",
+          arrayOf(peer)
+        ).use { cursor ->
+          if (!cursor.moveToFirst()) return Result.Failure("Unknown group")
+          cursor.getBlob(0) to cursor.getInt(1)
+        }
+        val memberAcis = GroupStateResolver.cachedMembers(peer)
+          ?: return Result.Failure("Group members not fetched yet")
+        val recipients = memberAcis.mapNotNull { ServiceId.parseOrNull(it) }
+        if (recipients.isEmpty()) return Result.Failure("No other members")
+        val groupContext = SignalServiceGroupV2.newBuilder(GroupMasterKey(masterKeyBytes))
+          .withRevision(revision)
+          .build()
+        val message = SignalServiceDataMessage.Builder()
+          .withTimestamp(now)
+          .withAttachments(listOf(pointer))
+          .withExpiration(expireTimer)
+          .asGroupMessage(groupContext)
+          .build()
+        val addresses = recipients.map { SignalServiceAddress(it) }
+        val results = AppDeps.net.messageSender.sendDataMessage(
+          addresses,
+          addresses.map { null as SealedSenderAccess? },
+          false,
+          ContentHint.RESENDABLE,
+          message,
+          LegacyGroupEvents.EMPTY,
+          null,
+          null,
+          true
+        )
+        if (results.any { it.isSuccess }) {
+          sendSyncTranscript(message, Optional.empty(), recipients.toSet(), if (expireTimer > 0) now else 0L)
+          true
+        } else false
+      } else {
+        val serviceId = ServiceId.parseOrNull(peer) ?: return Result.Failure("Bad recipient")
+        val address = SignalServiceAddress(serviceId)
+        val message = SignalServiceDataMessage.Builder()
+          .withTimestamp(now)
+          .withAttachments(listOf(pointer))
+          .withExpiration(expireTimer)
+          .build()
+        val result = AppDeps.net.messageSender.sendDataMessage(
+          address,
+          null,
+          ContentHint.RESENDABLE,
+          message,
+          IndividualSendEvents.EMPTY,
+          true,
+          false
+        )
+        if (result.isSuccess) {
+          sendSyncTranscript(message, Optional.of(address), setOf(serviceId), if (expireTimer > 0) now else 0L)
+          true
+        } else false
+      }
+
+      if (delivered) {
+        val selfAci = AppDeps.account.aci?.toString()
+        val expiresAt = if (expireTimer > 0) now + expireTimer * 1000L else 0L
+        AppDeps.messages.insert(
+          peer = peer,
+          senderAci = selfAci ?: peer,
+          groupId = if (isGroup) peer else null,
+          body = "",
+          sentAt = now,
+          serverAt = now,
+          fromSelf = true,
+          attachmentType = contentType,
+          attachmentPath = file.path,
+          expireTimerSeconds = expireTimer,
+          expiresAt = expiresAt
+        )
+        Result.Success
+      } else {
+        Result.Failure("Could not deliver")
+      }
+    } catch (t: Throwable) {
+      Log.w(TAG, "Sticker send failed", t)
+      Result.Failure(t.message ?: "Send failed")
+    } finally {
+      webSocket.disconnect()
+    }
+  }
+
+  /**
    * Reacts to the message identified by ([targetAuthorAci], [targetSentAt]) — Signal's message
    * key — with [emoji], or retracts our reaction when [remove]. Same fan-out as a text send.
    */

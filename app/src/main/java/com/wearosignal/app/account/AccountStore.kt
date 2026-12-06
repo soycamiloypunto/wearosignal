@@ -197,6 +197,45 @@ class AccountStore(context: Context) {
       _themeModeFlow.value = normalized
     }
 
+  /** Records usage of [emoji] on the watch so top emojis & reactions auto-sort by frequency. */
+  fun recordEmojiUsage(emoji: String) {
+    val trimmed = emoji.trim()
+    if (trimmed.isEmpty()) return
+    val counts = loadEmojiCounts().toMutableMap()
+    counts[trimmed] = (counts[trimmed] ?: 0) + 1
+    val serialized = counts.entries
+      .sortedByDescending { it.value }
+      .take(32)
+      .joinToString("\n") { "${it.key}\t${it.value}" }
+    prefs.edit { putString("emoji_usage_counts", serialized) }
+  }
+
+  /** Returns up to [limit] most-used emojis on this watch, padded with Signal defaults. */
+  fun topUsedEmojis(limit: Int = 9): List<String> {
+    val used = loadEmojiCounts().entries
+      .sortedByDescending { it.value }
+      .map { it.key }
+    val result = LinkedHashSet<String>(limit)
+    used.forEach { if (result.size < limit) result.add(it) }
+    DEFAULT_FAVORITE_EMOJIS.forEach { if (result.size < limit) result.add(it) }
+    return result.toList().take(limit)
+  }
+
+  private fun loadEmojiCounts(): Map<String, Int> {
+    val raw = prefs.getString("emoji_usage_counts", null) ?: return emptyMap()
+    val map = LinkedHashMap<String, Int>()
+    raw.split("\n").forEach { line ->
+      val parts = line.split("\t")
+      if (parts.size == 2) {
+        val count = parts[1].toIntOrNull()
+        if (parts[0].isNotBlank() && count != null && count > 0) {
+          map[parts[0]] = count
+        }
+      }
+    }
+    return map
+  }
+
   fun clear() {
     prefs.edit { clear() }
     _themeModeFlow.value = THEME_AUTO

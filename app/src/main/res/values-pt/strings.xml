@@ -99,4 +99,10 @@
     <string name="status_theme_auto">Auto</string>
     <string name="status_theme_dark">Escuro</string>
     <string name="status_theme_light">Claro</string>
+    <string name="conversations_new_chat">Novo chat</string>
+    <string name="thread_share_location">Enviar localização</string>
+    <string name="thread_location_sending">Obtendo localização…</string>
+    <string name="thread_location_error">Localização indisponível</string>
+    <string name="thread_recent_stickers">Figurinhas recentes</string>
+    <string name="thread_most_used_emojis">Mais usados</string>
 </resources>

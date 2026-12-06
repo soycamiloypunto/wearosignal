@@ -480,4 +480,35 @@ class MessagesRepository(private val db: WatchDatabase) {
         .sortedByDescending { it.count }
     }
   }
+
+  /** Lightweight reference to a sticker already cached locally on the watch. */
+  data class RecentSticker(val path: String, val contentType: String)
+
+  /**
+   * Returns up to [limit] recently received or sent stickers cached locally on the watch
+   * (image/webp or sticker attachments whose file still exists), newest first.
+   */
+  fun recentStickers(limit: Int = 8): List<RecentSticker> {
+    val result = mutableListOf<RecentSticker>()
+    val seen = HashSet<String>()
+    db.readableDatabase.rawQuery(
+      """
+      SELECT attachment_path, attachment_type FROM messages
+      WHERE attachment_path IS NOT NULL
+        AND (LOWER(attachment_type) LIKE '%webp%' OR LOWER(attachment_type) LIKE '%sticker%')
+      ORDER BY sent_at DESC
+      LIMIT ?
+      """.trimIndent(),
+      arrayOf((limit * 3).toString())
+    ).use { cursor ->
+      while (cursor.moveToNext() && result.size < limit) {
+        val path = cursor.getString(0) ?: continue
+        val type = cursor.getString(1) ?: "image/webp"
+        if (seen.add(path) && java.io.File(path).exists()) {
+          result += RecentSticker(path, type)
+        }
+      }
+    }
+    return result
+  }
 }

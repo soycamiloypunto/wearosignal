@@ -133,6 +133,10 @@ fun WearSignalNavHost() {
           navController.navigate("pairing") {
             popUpTo(0) { inclusive = true }
           }
+        },
+        onSyncNow = {
+          pollNow()
+          navController.popBackStack()
         }
       )
     }
@@ -195,15 +199,25 @@ fun WearSignalNavHost() {
       var messages by remember { mutableStateOf(listOf<MessageRow>()) }
       var refreshKey by remember { mutableIntStateOf(0) }
       val context = LocalContext.current
-      // Auto-refresh when entering any chat so new messages & disappearing timers update immediately.
+      // Auto-refresh immediately on open + silently every 15s while this chat stays open on screen.
       LaunchedEffect(conversation.peer) {
         if (AppDeps.account.isLinked && !polling) {
           pollNow()
         }
+        while (true) {
+          kotlinx.coroutines.delay(15_000L)
+          if (AppDeps.account.isLinked && !polling) {
+            pollNow()
+          }
+        }
+      }
+      var recentStickers by remember {
+        mutableStateOf(emptyList<com.wearosignal.app.messages.MessagesRepository.RecentSticker>())
       }
       LaunchedEffect(refreshKey, pollCount) {
         val newlySeen = withContext(Dispatchers.IO) {
           messages = AppDeps.messages.thread(conversation.peer, AppDeps.account.aci?.toString())
+          recentStickers = AppDeps.messages.recentStickers(8)
           // Viewing the thread counts as reading: clear these from the tile/complication unread count.
           AppDeps.messages.markThreadSeen(conversation.peer)
         }
@@ -218,7 +232,8 @@ fun WearSignalNavHost() {
         }
       }
       var sendingVoice by remember { mutableStateOf(false) }
-      var favoriteEmojis by remember { mutableStateOf(AppDeps.account.favoriteEmojis) }
+      var sharingLocation by remember { mutableStateOf(false) }
+      var topEmojis by remember { mutableStateOf(AppDeps.account.topUsedEmojis(9)) }
       var quickReplies by remember { mutableStateOf(AppDeps.account.quickReplies) }
       val send = rememberSendLauncher(onSent = { refreshKey++ })
       val sendDirectText: (String) -> Unit = { text ->
@@ -227,12 +242,53 @@ fun WearSignalNavHost() {
           refreshKey++
         }
       }
-      val replaceFavoriteEmoji = rememberFavoriteEmojiLauncher { slotIndex, emoji ->
-        val updated = favoriteEmojis.toMutableList()
-        if (slotIndex in updated.indices) {
-          updated[slotIndex] = emoji
-          favoriteEmojis = updated
-          AppDeps.account.favoriteEmojis = updated
+      val sendEmojiAndTrack: (String) -> Unit = { emoji ->
+        AppDeps.account.recordEmojiUsage(emoji)
+        topEmojis = AppDeps.account.topUsedEmojis(9)
+        sendDirectText(emoji)
+      }
+      fun fetchAndSendLocation() {
+        if (sharingLocation) return
+        sharingLocation = true
+        scope.launch {
+          val coords = withContext(Dispatchers.IO) {
+            com.wearosignal.app.location.LocationHelper.fetchCurrentCoordinates(context)
+          }
+          if (coords != null) {
+            val msg = com.wearosignal.app.location.LocationHelper.formatLocationMessage(coords.first, coords.second)
+            withContext(Dispatchers.IO) { MessageSender.send(conversation.peer, conversation.isGroup, msg) }
+            pollStatus = null
+            refreshKey++
+          } else {
+            pollStatus = context.getString(R.string.thread_location_error)
+          }
+          sharingLocation = false
+        }
+      }
+      val locationPermissionLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+      ) { grants ->
+        val granted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+          grants[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        if (granted) {
+          fetchAndSendLocation()
+        } else {
+          pollStatus = context.getString(R.string.thread_location_error)
+        }
+      }
+      val shareLocationNow: () -> Unit = {
+        val hasFine = androidx.core.content.ContextCompat.checkSelfPermission(
+          context, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        val hasCoarse = androidx.core.content.ContextCompat.checkSelfPermission(
+          context, Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (hasFine || hasCoarse) {
+          fetchAndSendLocation()
+        } else {
+          locationPermissionLauncher.launch(
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+          )
         }
       }
       val editQuickReply = rememberQuickReplyEditorLauncher { slotIndex, text ->
@@ -244,6 +300,8 @@ fun WearSignalNavHost() {
         }
       }
       fun react(message: MessageRow, emoji: String) {
+        AppDeps.account.recordEmojiUsage(emoji)
+        topEmojis = AppDeps.account.topUsedEmojis(9)
         scope.launch {
           withContext(Dispatchers.IO) {
             // Picking your current reaction again retracts it.
@@ -266,16 +324,32 @@ fun WearSignalNavHost() {
         title = conversation.title,
         isGroup = conversation.isGroup,
         messages = messages,
-        favoriteEmojis = favoriteEmojis,
+        favoriteEmojis = topEmojis,
         quickReplies = quickReplies,
+        recentStickers = recentStickers,
         polling = polling,
         pollProgress = pollProgress,
         pollStatus = pollStatus,
         sendingVoice = sendingVoice,
+        sharingLocation = sharingLocation,
         onPoll = { pollNow() },
         onReply = { send(conversation.peer, conversation.isGroup, conversation.title) },
-        onSendEmoji = sendDirectText,
-        onReplaceFavoriteEmoji = replaceFavoriteEmoji,
+        onSendEmoji = sendEmojiAndTrack,
+        onSendSticker = { sticker ->
+          scope.launch {
+            val result = withContext(Dispatchers.IO) {
+              MessageSender.sendStickerFile(
+                peer = conversation.peer,
+                isGroup = conversation.isGroup,
+                file = java.io.File(sticker.path),
+                contentType = sticker.contentType
+              )
+            }
+            pollStatus = if (result is MessageSender.Result.Failure) result.message else null
+            refreshKey++
+          }
+        },
+        onShareLocation = shareLocationNow,
         onSendQuickReply = sendDirectText,
         onEditQuickReply = editQuickReply,
         onSendVoiceNote = { file ->
