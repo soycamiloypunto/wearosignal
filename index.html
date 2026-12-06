@@ -355,8 +355,8 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#why" data-i18n="nav_why">Seguridad</a>
         <a href="#features" data-i18n="nav_features">Funciones</a>
+        <a href="#changelog" data-i18n="nav_changelog">Novedades</a>
         <a href="#beta" data-i18n="nav_beta">Beta</a>
-        <a href="#architecture" data-i18n="nav_arch">Arquitectura</a>
         <a href="#privacy" data-i18n="nav_privacy">Privacidad</a>
       </nav>
       <div class="nav-controls">
@@ -372,10 +372,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
           </button>
         </div>
-        <!-- 5-Language Selector -->
+        <!-- 6-Language Selector -->
         <div class="seg" role="group" aria-label="Language selector">
           <button class="seg-btn lang-btn" data-lang="es">ES</button>
           <button class="seg-btn lang-btn" data-lang="en">EN</button>
+          <button class="seg-btn lang-btn" data-lang="de">DE</button>
           <button class="seg-btn lang-btn" data-lang="fr">FR</button>
           <button class="seg-btn lang-btn" data-lang="pt">PT</button>
           <button class="seg-btn lang-btn" data-lang="it">IT</button>
@@ -445,8 +446,8 @@
           <div class="metric-lbl" data-i18n="m3_l">Solo *.signal.org</div>
         </div>
         <div class="metric">
-          <div class="metric-val">5<span> Idiomas</span></div>
-          <div class="metric-lbl" data-i18n="m4_l">ES · EN · FR · PT · IT</div>
+          <div class="metric-val">6<span data-i18n="m4_v"> Idiomas</span></div>
+          <div class="metric-lbl" data-i18n="m4_l">ES · EN · DE · FR · PT · IT</div>
         </div>
       </div>
     </section>
@@ -517,6 +518,42 @@
           <div class="icon-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
           <h3 data-i18n="f6_t">Tema Auto/Oscuro/Claro y 5 idiomas</h3>
           <p data-i18n="f6_d">Cambia entre modo Automático (con color dinámico de la esfera), Oscuro OLED o Claro en Ajustes; 5 idiomas, Tile de chats recientes y Complication.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHANGELOG / RELEASE NOTES -->
+    <section id="changelog" class="reveal">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="cl_kicker">Historial de versiones</div>
+        <h2 data-i18n="cl_title">Novedades y mejoras</h2>
+        <p class="section-lead" data-i18n="cl_lead">Sigue cada actualización de WearOSignal con capturas y mejoras reales.</p>
+      </div>
+      <div class="grid-3">
+        <div class="m3-card tonal">
+          <div class="step-badge" style="width:auto;padding:0 12px;">v0.0.12</div>
+          <h3 data-i18n="cl12_t">Ubicación GPS, emojis inteligentes y UI ultra limpia</h3>
+          <ul class="clean-list" style="margin-top:8px;">
+            <li data-i18n="cl12_1">Sincronización automática (sin botón manual en inicio ni chats; auto-refresco cada 15 s dentro del chat).</li>
+            <li data-i18n="cl12_2">Inicio Opción A (píldora «Nuevo chat» + EdgeButton Ajustes) y Chat Opción B ([＋ | 🎤 | ⌨️] + EdgeButton).</li>
+            <li data-i18n="cl12_3">Compartir ubicación actual (📍) desde el reloj, emojis más usados aprendidos automáticamente (incluyendo reacciones) y reenvío de stickers recientes.</li>
+          </ul>
+        </div>
+        <div class="m3-card">
+          <div class="step-badge" style="width:auto;padding:0 12px;">v0.0.11</div>
+          <h3 data-i18n="cl11_t">100% Material 3 Expressive + Tema Auto/Oscuro/Claro</h3>
+          <ul class="clean-list" style="margin-top:8px;">
+            <li data-i18n="cl11_1">Migración a Wear Compose Material 3 con tarjetas tonales y botón curvo EdgeButton de Wear OS 6.</li>
+            <li data-i18n="cl11_2">Selector de tema Auto / Oscuro / Claro en Ajustes + color dinámico de la esfera en Wear OS 6+.</li>
+          </ul>
+        </div>
+        <div class="m3-card">
+          <div class="step-badge" style="width:auto;padding:0 12px;">v0.0.10</div>
+          <h3 data-i18n="cl10_t">SQLCipher AES-256, Safety Numbers y QR guiado</h3>
+          <ul class="clean-list" style="margin-top:8px;">
+            <li data-i18n="cl10_1">Base de datos local cifrada con SQLCipher + clave en Android Keystore con migración automática sin pérdida de chats.</li>
+            <li data-i18n="cl10_2">Verificación visual de Safety Numbers (60 dígitos) por chat y nueva pantalla QR con instrucciones paso a paso.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -660,13 +697,24 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
   <script>
     const T = {
       es: {
-        nav_why: "Seguridad", nav_features: "Funciones", nav_beta: "Beta", nav_arch: "Arquitectura", nav_privacy: "Privacidad",
+        nav_why: "Seguridad", nav_features: "Funciones", nav_changelog: "Novedades", nav_beta: "Beta", nav_arch: "Arquitectura", nav_privacy: "Privacidad",
+        cl_kicker: "Historial de versiones", cl_title: "Novedades y mejoras", cl_lead: "Sigue cada actualización de WearOSignal con capturas y mejoras reales.",
+        cl12_t: "Ubicación GPS, emojis inteligentes y UI ultra limpia",
+        cl12_1: "Sincronización automática (sin botón manual en inicio ni chats; auto-refresco cada 15 s dentro del chat).",
+        cl12_2: "Inicio Opción A (píldora «Nuevo chat» + EdgeButton Ajustes) y Chat Opción B ([＋ | 🎤 | ⌨️] + EdgeButton).",
+        cl12_3: "Compartir ubicación actual (📍) desde el reloj, emojis más usados aprendidos automáticamente (incluyendo reacciones) y reenvío de stickers recientes.",
+        cl11_t: "100% Material 3 Expressive + Tema Auto/Oscuro/Claro",
+        cl11_1: "Migración a Wear Compose Material 3 con tarjetas tonales y botón curvo EdgeButton de Wear OS 6.",
+        cl11_2: "Selector de tema Auto / Oscuro / Claro en Ajustes + color dinámico de la esfera en Wear OS 6+.",
+        cl10_t: "SQLCipher AES-256, Safety Numbers y QR guiado",
+        cl10_1: "Base de datos local cifrada con SQLCipher + clave en Android Keystore con migración automática sin pérdida de chats.",
+        cl10_2: "Verificación visual de Safety Numbers (60 dígitos) por chat y nueva pantalla QR con instrucciones paso a paso.",
         hero_badge: "Material 3 Expressive · Wear OS 3–6 · Galaxy Watch 4–8 & Ultra · AGPLv3",
         hero_h1_a: "Signal", hero_h1_b: "en tu muñeca.",
         hero_desc: "Cliente independiente y open source de Signal diseñado para Wear OS con Material 3 Expressive, tema adaptable (Auto/Oscuro/Claro), base de datos cifrada SQLCipher, Safety Numbers y cero rastreo.",
         cta_beta: "Unirme a la Beta Gratuita", cta_github: "Auditar en GitHub",
         shot1_lbl: "Chats M3 + EdgeButton", shot2_lbl: "Barra unificada y voz", shot3_lbl: "Tema Auto / Oscuro / Claro", shot4_lbl: "Privacidad y Safety Numbers",
-        m1_l: "libsignal 0.94.4 oficial", m2_l: "Keystore + DB cifrada", m3_l: "Solo *.signal.org", m4_l: "ES · EN · FR · PT · IT",
+        m1_l: "libsignal 0.94.4 oficial", m2_l: "Keystore + DB cifrada", m3_l: "Solo *.signal.org", m4_v: " Idiomas", m4_l: "ES · EN · DE · FR · PT · IT",
         why_kicker: "Transparencia y propósito", why_title: "¿Por qué WearOSignal? Seguridad y transparencia primero", why_lead: "Creado para poder usar Signal desde tu muñeca sin sacrificar tu privacidad.",
         why1_t: "Sin app oficial en Wear OS", why1_d: "WearOSignal nació porque actualmente no existe una app compañera oficial de Signal para Wear OS que permita usar su servicio desde la muñeca e interactuar con tus amigos manteniendo lo más importante: la seguridad.",
         why2_t: "Librerías oficiales de Signal · Cero rastreo", why2_d: "Construido de forma segura sobre las librerías oficiales de Signal (libsignal), con base de datos cifrada SQLCipher y conexión directa a sus servidores. No se envía ni se rastrea ningún dato: puedes auditar todo el código en GitHub.",
@@ -704,13 +752,24 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         lic_body: "Developed by Cristian Camilo. WearOSignal es un cliente independiente y no oficial para Signal, no afiliado ni respaldado por Signal Messenger, LLC. Distribuido bajo licencia GNU AGPLv3 en github.com/soycamiloypunto/wearosignal."
       },
       en: {
-        nav_why: "Security", nav_features: "Features", nav_beta: "Beta", nav_arch: "Architecture", nav_privacy: "Privacy",
+        nav_why: "Security", nav_features: "Features", nav_changelog: "Changelog", nav_beta: "Beta", nav_arch: "Architecture", nav_privacy: "Privacy",
+        cl_kicker: "Release History", cl_title: "What's new & Changelog", cl_lead: "Track every WearOSignal release with real screenshots and improvements.",
+        cl12_t: "GPS Location, Smart Emojis & Ultra-Clean UI",
+        cl12_1: "Automatic sync (removed manual refresh buttons; live 15s auto-refresh while reading a chat + backup Sync in Settings).",
+        cl12_2: "Streamlined Home (full-width New Chat pill + curved Settings EdgeButton) and Minimalist Chat ([＋ | 🎤 | ⌨️] + EdgeButton).",
+        cl12_3: "One-tap Share Location (📍), auto-learned most-used emojis (shared with reactions), and recent sticker resending.",
+        cl11_t: "100% Material 3 Expressive + Auto/Dark/Light Theme",
+        cl11_1: "Migrated to Wear Compose Material 3 with tonal cards and Wear OS 6 curved EdgeButton.",
+        cl11_2: "Auto / Dark / Light theme selector in Settings + Wear OS 6 dynamic watch-face color.",
+        cl10_t: "SQLCipher AES-256, Safety Numbers & Guided QR",
+        cl10_1: "SQLCipher-encrypted local database + Android Keystore key with zero-data-loss migration.",
+        cl10_2: "60-digit Safety Numbers verification per chat and redesigned QR screen with step-by-step instructions.",
         hero_badge: "Material 3 Expressive · Wear OS 3–6 · Galaxy Watch 4–8 & Ultra · AGPLv3",
         hero_h1_a: "Signal,", hero_h1_b: "on your wrist.",
         hero_desc: "Independent open-source Signal client built for Wear OS with Material 3 Expressive, adaptive theme (Auto/Dark/Light), SQLCipher-encrypted database, Safety Numbers, and zero tracking.",
         cta_beta: "Join the Free Beta", cta_github: "Audit on GitHub",
         shot1_lbl: "M3 Chats + EdgeButton", shot2_lbl: "Unified Voice Dock", shot3_lbl: "Auto / Dark / Light Theme", shot4_lbl: "Privacy & Safety Numbers",
-        m1_l: "Official libsignal 0.94.4", m2_l: "Keystore + Encrypted DB", m3_l: "Only *.signal.org", m4_l: "ES · EN · FR · PT · IT",
+        m1_l: "Official libsignal 0.94.4", m2_l: "Keystore + Encrypted DB", m3_l: "Only *.signal.org", m4_v: " Languages", m4_l: "ES · EN · DE · FR · PT · IT",
         why_kicker: "Transparency & Mission", why_title: "Why WearOSignal? Security & Transparency First", why_lead: "Built so you can use Signal from your wrist without compromising your privacy.",
         why1_t: "No official Signal Wear OS app", why1_d: "WearOSignal was created because there is currently no official Signal companion app for Wear OS that lets you use Signal from your wrist and stay in touch with friends while keeping what matters most: your security.",
         why2_t: "Official Signal Libraries · Zero Tracking", why2_d: "Securely built directly on Signal's official libraries (libsignal), with SQLCipher local database encryption and direct connections to official servers. Nothing is tracked or sent anywhere else—audit the full code on GitHub.",
@@ -747,14 +806,80 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         p4: "SQLCipher encrypted database + Android Keystore (AES-256-GCM) and full local wipe via Settings → Unlink watch.",
         lic_body: "Developed by Cristian Camilo. WearOSignal is an independent, unofficial client for Signal and is not affiliated with or endorsed by Signal Messenger, LLC. Licensed under GNU AGPLv3 at github.com/soycamiloypunto/wearosignal."
       },
+      de: {
+        nav_why: "Sicherheit", nav_features: "Funktionen", nav_changelog: "Neuigkeiten", nav_beta: "Beta", nav_arch: "Architektur", nav_privacy: "Datenschutz",
+        hero_badge: "Material 3 Expressive · Wear OS 3–6 · Galaxy Watch 4–8 & Ultra · AGPLv3",
+        hero_h1_a: "Signal", hero_h1_b: "am Handgelenk.",
+        hero_desc: "Unabhängiger Open-Source-Signal-Client für Wear OS mit Material 3 Expressive, anpassbarem Design (Auto/Dunkel/Hell), SQLCipher-Verschlüsselung, Sicherheitsnummern und null Tracking.",
+        cta_beta: "Kostenloser Beta beitreten", cta_github: "Code auf GitHub prüfen",
+        shot1_lbl: "M3-Chats + EdgeButton", shot2_lbl: "Minimalistischer Chat & GPS", shot3_lbl: "Design Auto / Dunkel / Hell", shot4_lbl: "Datenschutz & Sicherheit",
+        m1_l: "Offizielles libsignal 0.94.4", m2_l: "Keystore + verschlüsselte DB", m3_l: "Nur *.signal.org", m4_v: " Sprachen", m4_l: "ES · EN · DE · FR · PT · IT",
+        why_kicker: "Transparenz & Mission", why_title: "Warum WearOSignal? Sicherheit und Transparenz zuerst", why_lead: "Entwickelt, damit du Signal am Handgelenk nutzen kannst, ohne deine Privatsphäre zu opfern.",
+        why1_t: "Keine offizielle Wear OS App", why1_d: "WearOSignal entstand, weil es derzeit keine offizielle Signal-Begleit-App für Wear OS gibt, mit der man direkt vom Handgelenk sicher mit Freunden chatten kann.",
+        why2_t: "Offizielle Signal-Bibliotheken · Null Tracking", why2_d: "Sicher aufgebaut auf den offiziellen Signal-Bibliotheken (libsignal) mit SQLCipher-Datenbankverschlüsselung und direkter Verbindung zu den Signal-Servern. Keine Daten werden verfolgt – prüfe den gesamten Code auf GitHub.",
+        why2_btn: "Code auf GitHub prüfen",
+        why3_t: "Geschlossene Beta 100 % kostenlos", why3_d: "Obwohl die finale Version im Google Play Store kostenpflichtig ist, um die unabhängige Entwicklung zu unterstützen, ist die geschlossene Beta komplett kostenlos.",
+        feat_kicker: "Material 3 Expressive", feat_title: "Gemacht für deine Uhr", feat_lead: "Optimiert für runde Displays, dynamische Wear OS 6 Farben, Einhandbedienung und geringen Akkuverbrauch.",
+        f1_t: "M3 Expressive Karten & EdgeButton", f1_d: "Tonale Chat-Karten mit Avatar, Vorschau, drehbarer Lünette und geschwungenem Wear OS 6 EdgeButton. Lang drücken zum Anpinnen (max. 3) oder Löschen.",
+        f2_t: "Sprachnachrichten mit Live-Wellenform", f2_d: "AAC/M4A-Aufnahme mit 13 Live-Mikrofonbalken, verschlüsseltem Signal CDN V4 Upload und direkter Wiedergabe.",
+        f3_t: "Datenschutz pro Chat & Sicherheitsnummern", f3_d: "Einzelne Chats stummschalten, Absender oder Vorschau ausblenden und 60-stellige E2E-Sicherheitsnummern direkt auf der Uhr prüfen.",
+        f4_t: "Fotos, Sticker, GIFs, Videos & GPS", f4_d: "Vollbild-Ansicht für Fotos, WebP-Sticker, animierte GIFs und MP4-Videos, plus Standort teilen (📍), meistgenutzte Emojis und 5 Schnellantworten.",
+        f5_t: "Verschwindende Nachrichten & synchrones Löschen", f5_d: "Entfernt abgelaufene Nachrichten automatisch und synchronisiert Löschungen (Für mich, Für alle, Chat löschen) mit deinem Handy.",
+        f6_t: "Auto/Dunkel/Hell & 6 Sprachen", f6_d: "Wechsle zwischen Auto (dynamische Zifferblatt-Farben), Dunkel OLED oder Hell; 6 Sprachen (DE, EN, ES, FR, PT, IT), Kachel & Komplikation.",
+        cl_kicker: "Versionsverlauf", cl_title: "Neuigkeiten & Changelog", cl_lead: "Verfolge jedes Update von WearOSignal mit echten Verbesserungen.",
+        cl12_t: "GPS-Standort, smarte Emojis, Deutsch & aufgeräumte UI",
+        cl12_1: "Automatische Synchronisierung (kein manueller Button mehr; Live-Abruf alle 15 s im offenen Chat + Backup in Einstellungen).",
+        cl12_2: "Aufgeräumter Startbildschirm (breiter „Neuer Chat“-Button + EdgeButton) und minimalistischer Chat ([＋ | 🎤 | ⌨️] + EdgeButton).",
+        cl12_3: "Aktuellen Standort teilen (📍), automatisch gelernte Lieblings-Emojis (auch für Reaktionen), letzte Sticker erneut senden und Deutsch (DE).",
+        cl11_t: "100 % Material 3 Expressive + Auto/Dunkel/Hell",
+        cl11_1: "Migration auf Wear Compose Material 3 mit tonalen Karten und Wear OS 6 EdgeButton.",
+        cl11_2: "Design-Auswahl Auto / Dunkel / Hell + dynamische Farben auf Wear OS 6+.",
+        cl10_t: "SQLCipher AES-256, Sicherheitsnummern & QR-Hilfe",
+        cl10_1: "SQLCipher-verschlüsselte lokale Datenbank + Android Keystore mit automatischer Migration.",
+        cl10_2: "60-stellige Sicherheitsnummern pro Chat und neuer QR-Bildschirm mit Schritt-für-Schritt-Anleitung.",
+        beta_kicker: "Kostenloser offener Zugang", beta_title: "Kostenloser geschlossener Beta beitreten (Wear OS)", beta_lead: "Obwohl die App im Play Store kostenpflichtig ist, ist diese Beta 100 % kostenlos. Hast du eine Galaxy Watch 4/5/6/7/8/Ultra oder Wear OS 3+ Uhr? Folge diesen 3 Schritten:",
+        beta_s1_t: "Google Group beitreten", beta_s1_d: "Öffne die offizielle Tester-Gruppe mit demselben Google-Konto wie im Play Store und klicke auf „Gruppe beitreten“.", beta_b1: "1. Google Group beitreten",
+        beta_s2_t: "Beta-Zugang aktivieren (Web)", beta_s2_d: "Öffne den Google Play Test-Link mit demselben Konto und klicke auf „Tester werden“.", beta_b2: "2. Im Web beitreten",
+        beta_s3_t: "Auf deiner Uhr installieren", beta_s3_d: "Öffne danach Google Play auf Android („Auf weiteren Geräten installieren“ → Uhr wählen) oder suche WearOSignal direkt im Play Store der Uhr.", beta_b3_android: "In Android / Play Store öffnen", beta_b3_web: "Web-Beta-Link",
+        beta_trouble_t: "Installation klappt nicht oder Uhr erscheint nicht? Prüfe dies:",
+        beta_tr1: "Dasselbe Google-Konto: Stelle sicher, dass du auf Handy, Uhr und Google Groups mit exakt demselben Google-Konto angemeldet bist.",
+        beta_tr2: "Mehrere Google-Konten im Browser vermeiden: Öffne die Links im Inkognito-Tab und melde dich nur mit deinem Play-Store-Konto an, falls „Nicht verfügbar“ erscheint.",
+        beta_tr3: "Uhr mit Konto verknüpft: Prüfe, ob deine Wear OS Uhr gekoppelt, online (WLAN/Bluetooth) und im Play Store der Uhr angemeldet ist.",
+        beta_tr4: "Direkt auf der Uhr installieren: Warte nach Schritt 1 & 2 ein bis zwei Minuten, öffne den Play Store direkt auf deiner Uhr und suche „WearOSignal“.",
+        arch_kicker: "Technisches Audit", arch_title: "Technische Details & Sicherheit", arch_lead: "Volle Transparenz über Verbindung, Verschlüsselung und Google-Play-Konformität.",
+        th_area: "Bereich", th_detail: "Technisches Detail",
+        t1_k: "Signal-Protokoll", t1_v: "QR-gekoppeltes Zweitgerät mit libsignal-android 0.94.4, libsignal-service und Sicherheitsnummern (v2).",
+        t2_k: "Offizielle Server", t2_v: "Direkte verschlüsselte Verbindung ausschließlich zu *.signal.org (geprüft via whisper.store). Keine Drittserver oder Tracker.",
+        t3_k: "Lokale Verschlüsselung", t3_v: "Lokale Datenbank mit SQLCipher (AES-256) und hardwaregeschützten Android Keystore AES-256-GCM Schlüsseln.",
+        t4_k: "Kompatibilität", t4_v: "minSdk 30 (Wear OS 3+), compileSdk 36 (Wear OS 6 / One UI 8 Watch), Material 3 Expressive, armeabi-v7a & arm64-v8a.",
+        t5_k: "Sprachen", t5_v: "Deutsch, Englisch, Spanisch, Französisch, Portugiesisch und Italienisch (automatisch nach Uhr-Sprache).",
+        build_kicker: "Open Source AGPLv3", build_title: "Aus Quellcode kompilieren", build_lead: "Die fertige Version mit automatischen Updates erscheint im Google Play Store. Zum Prüfen und Selbstkompilieren:",
+        priv_kicker: "Überprüfbare Privatsphäre", priv_title: "Datenschutzerklärung", priv_meta: "Entwickler: Cristian Camilo · Kontakt:", priv_page: "Eigene Seite öffnen",
+        p1: "Keine eigenen Server oder Datensammlung: null Analytik, Werbung, Firebase oder Crashlytics.",
+        p2: "Ende-zu-Ende-verschlüsselte Kommunikation ausschließlich mit offiziellen Signal-Servern (*.signal.org).",
+        p3: "Minimale Berechtigungen: RECORD_AUDIO nur bei Sprachnachrichten; Standort nur beim Antippen von Standort senden; READ_CONTACTS optional.",
+        p4: "SQLCipher-verschlüsselte Datenbank + Android Keystore (AES-256-GCM) und vollständiges Löschen über Einstellungen → Uhr entkoppeln.",
+        lic_body: "Developed by Cristian Camilo. WearOSignal ist ein unabhängiger, inoffizieller Signal-Client und steht in keiner Verbindung zu Signal Messenger, LLC. Lizenziert unter GNU AGPLv3 auf github.com/soycamiloypunto/wearosignal."
+      },
       fr: {
-        nav_why: "Sécurité", nav_features: "Fonctions", nav_beta: "Bêta", nav_arch: "Architecture", nav_privacy: "Confidentialité",
+        nav_why: "Sécurité", nav_features: "Fonctions", nav_changelog: "Nouveautés", nav_beta: "Bêta", nav_arch: "Architecture", nav_privacy: "Confidentialité",
+        cl_kicker: "Historique des versions", cl_title: "Nouveautés et changelog", cl_lead: "Suivez chaque mise à jour de WearOSignal avec ses améliorations.",
+        cl12_t: "Position GPS, emojis intelligents et UI épurée",
+        cl12_1: "Synchronisation automatique (plus de bouton manuel ; rafraîchissement toutes les 15 s dans le chat).",
+        cl12_2: "Accueil épuré (pilule « Nouveau chat » + EdgeButton) et Chat minimaliste ([＋ | 🎤 | ⌨️] + EdgeButton).",
+        cl12_3: "Partage de position (📍), emojis les plus utilisés appris automatiquement (réactions incluses) et renvoi des stickers récents.",
+        cl11_t: "100 % Material 3 Expressive + Thème Auto/Sombre/Clair",
+        cl11_1: "Migration vers Wear Compose Material 3 avec cartes tonales et bouton incurvé EdgeButton.",
+        cl11_2: "Sélecteur de thème Auto / Sombre / Clair + couleurs dynamiques Wear OS 6.",
+        cl10_t: "SQLCipher AES-256, numéros de sécurité et QR guidé",
+        cl10_1: "Base chiffrée SQLCipher + Android Keystore avec migration automatique sans perte.",
+        cl10_2: "Vérification des numéros de sécurité (60 chiffres) et écran QR guidé.",
         hero_badge: "Material 3 Expressive · Wear OS 3–6 · Galaxy Watch 4–8 & Ultra · AGPLv3",
         hero_h1_a: "Signal", hero_h1_b: "à votre poignet.",
         hero_desc: "Client Signal indépendant et open source conçu pour Wear OS avec Material 3 Expressive, thème adaptatif (Auto/Sombre/Clair), base chiffrée SQLCipher, numéros de sécurité et zéro pistage.",
         cta_beta: "Rejoindre la Bêta Gratuite", cta_github: "Auditer sur GitHub",
         shot1_lbl: "Chats M3 + EdgeButton", shot2_lbl: "Barre unifiée et voix", shot3_lbl: "Thème Auto / Sombre / Clair", shot4_lbl: "Confidentialité et sécurité",
-        m1_l: "libsignal 0.94.4 officiel", m2_l: "Keystore + DB chiffrée", m3_l: "Uniquement *.signal.org", m4_l: "ES · EN · FR · PT · IT",
+        m1_l: "libsignal 0.94.4 officiel", m2_l: "Keystore + DB chiffrée", m3_l: "Uniquement *.signal.org", m4_v: " Langues", m4_l: "ES · EN · DE · FR · PT · IT",
         why_kicker: "Transparence et mission", why_title: "Pourquoi WearOSignal ? Sécurité et transparence avant tout", why_lead: "Créé pour utiliser Signal depuis votre poignet sans jamais compromettre votre vie privée.",
         why1_t: "Aucune app officielle sur Wear OS", why1_d: "WearOSignal est né parce qu'il n'existe actuellement aucune application compagnon officielle de Signal pour Wear OS permettant d'échanger avec ses proches depuis sa montre tout en préservant l'essentiel : la sécurité.",
         why2_t: "Bibliothèques officielles Signal · Zéro pistage", why2_d: "Basé sur les bibliothèques officielles Signal (libsignal) avec base SQLCipher et connexion directe aux serveurs officiels. Aucune donnée collectée ni pistée : auditez tout le code sur GitHub.",
@@ -792,13 +917,24 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         lic_body: "Developed by Cristian Camilo. WearOSignal est un client indépendant et non officiel pour Signal, non affilié à Signal Messenger, LLC. Sous licence GNU AGPLv3 sur github.com/soycamiloypunto/wearosignal."
       },
       pt: {
-        nav_why: "Segurança", nav_features: "Recursos", nav_beta: "Beta", nav_arch: "Arquitetura", nav_privacy: "Privacidade",
+        nav_why: "Segurança", nav_features: "Recursos", nav_changelog: "Novidades", nav_beta: "Beta", nav_arch: "Arquitetura", nav_privacy: "Privacidade",
+        cl_kicker: "Histórico de versões", cl_title: "Novidades e changelog", cl_lead: "Acompanhe cada atualização do WearOSignal com capturas e melhorias.",
+        cl12_t: "Localização GPS, emojis inteligentes e UI limpa",
+        cl12_1: "Sincronização automática (sem botão manual; atualização automática a cada 15 s dentro do chat).",
+        cl12_2: "Início limpo (pílula «Novo chat» + EdgeButton) e Chat minimalista ([＋ | 🎤 | ⌨️] + EdgeButton).",
+        cl12_3: "Compartilhar localização atual (📍), emojis mais usados aprendidos automaticamente (incluindo reações) e reenvio de figurinhas recentes.",
+        cl11_t: "100% Material 3 Expressive + Tema Auto/Escuro/Claro",
+        cl11_1: "Migração para Wear Compose Material 3 com cartões tonais e EdgeButton curvo.",
+        cl11_2: "Seletor de tema Auto / Escuro / Claro + cores dinâmicas no Wear OS 6.",
+        cl10_t: "SQLCipher AES-256, números de segurança e QR guiado",
+        cl10_1: "Banco local cifrado com SQLCipher + Android Keystore com migração sem perda.",
+        cl10_2: "Verificação de Safety Numbers (60 dígitos) por chat e nova tela QR guiada.",
         hero_badge: "Material 3 Expressive · Wear OS 3–6 · Galaxy Watch 4–8 & Ultra · AGPLv3",
         hero_h1_a: "Signal", hero_h1_b: "no seu pulso.",
         hero_desc: "Cliente independente e open source do Signal feito para Wear OS com Material 3 Expressive, tema adaptável (Auto/Escuro/Claro), banco cifrado SQLCipher, números de segurança e zero rastreamento.",
         cta_beta: "Entrar na Beta Gratuita", cta_github: "Auditar no GitHub",
         shot1_lbl: "Chats M3 + EdgeButton", shot2_lbl: "Barra unificada e voz", shot3_lbl: "Tema Auto / Escuro / Claro", shot4_lbl: "Privacidade e Segurança",
-        m1_l: "libsignal 0.94.4 oficial", m2_l: "Keystore + DB cifrado", m3_l: "Apenas *.signal.org", m4_l: "ES · EN · FR · PT · IT",
+        m1_l: "libsignal 0.94.4 oficial", m2_l: "Keystore + DB cifrado", m3_l: "Apenas *.signal.org", m4_v: " Idiomas", m4_l: "ES · EN · DE · FR · PT · IT",
         why_kicker: "Transparência e propósito", why_title: "Por que o WearOSignal? Segurança e transparência em primeiro lugar", why_lead: "Criado para usar o Signal direto do seu pulso sem abrir mão da privacidade.",
         why1_t: "Sem app oficial no Wear OS", why1_d: "O WearOSignal nasceu porque atualmente não existe um aplicativo oficial do Signal para Wear OS que permita usar o serviço no pulso e conversar com seus amigos mantendo o mais importante: a segurança.",
         why2_t: "Bibliotecas oficiais do Signal · Zero rastreamento", why2_d: "Desenvolvido com segurança sobre as bibliotecas oficiais do Signal (libsignal), com banco cifrado SQLCipher e conexão direta aos servidores oficiais. Nada é enviado ou rastreado: audite o código no GitHub.",
@@ -836,13 +972,24 @@ adb install -r --no-streaming app\build\outputs\apk\debug\app-debug.apk</code></
         lic_body: "Developed by Cristian Camilo. O WearOSignal é um cliente independente e não oficial para o Signal, não afiliado à Signal Messenger, LLC. Licenciado sob GNU AGPLv3 em github.com/soycamiloypunto/wearosignal."
       },
       it: {
-        nav_why: "Sicurezza", nav_features: "Funzioni", nav_beta: "Beta", nav_arch: "Architettura", nav_privacy: "Privacy",
+        nav_why: "Sicurezza", nav_features: "Funzioni", nav_changelog: "Novità", nav_beta: "Beta", nav_arch: "Architettura", nav_privacy: "Privacy",
+        cl_kicker: "Cronologia versioni", cl_title: "Novità e changelog", cl_lead: "Segui ogni aggiornamento di WearOSignal con schermate e miglioramenti.",
+        cl12_t: "Posizione GPS, emoji intelligenti e UI pulita",
+        cl12_1: "Sincronizzazione automatica (nessun tasto manuale; aggiornamento automatico ogni 15 s nella chat).",
+        cl12_2: "Home pulita (pillola «Nuova chat» + EdgeButton) e Chat minimalista ([＋ | 🎤 | ⌨️] + EdgeButton).",
+        cl12_3: "Condivisione posizione (📍), emoji più usati appresi automaticamente (anche nelle reazioni) e reinvio sticker recenti.",
+        cl11_t: "100% Material 3 Expressive + Tema Auto/Scuro/Chiaro",
+        cl11_1: "Migrazione a Wear Compose Material 3 con schede tonali ed EdgeButton curvo.",
+        cl11_2: "Selettore tema Auto / Scuro / Chiaro + colori dinamici su Wear OS 6.",
+        cl10_t: "SQLCipher AES-256, numeri di sicurezza e QR guidato",
+        cl10_1: "Database locale cifrato SQLCipher + Android Keystore con migrazione sicura.",
+        cl10_2: "Verifica Safety Numbers (60 cifre) per chat e nuova schermata QR guidata.",
         hero_badge: "Material 3 Expressive · Wear OS 3–6 · Galaxy Watch 4–8 & Ultra · AGPLv3",
         hero_h1_a: "Signal", hero_h1_b: "al tuo polso.",
         hero_desc: "Client Signal indipendente e open source progettato per Wear OS con Material 3 Expressive, tema adattivo (Auto/Scuro/Chiaro), database cifrato SQLCipher, numeri di sicurezza e zero tracciamento.",
         cta_beta: "Unisciti alla Beta Gratuita", cta_github: "Verifica su GitHub",
         shot1_lbl: "Chat M3 + EdgeButton", shot2_lbl: "Barra unificata e voce", shot3_lbl: "Tema Auto / Scuro / Chiaro", shot4_lbl: "Privacy e Safety Numbers",
-        m1_l: "libsignal 0.94.4 ufficiale", m2_l: "Keystore + DB cifrato", m3_l: "Solo *.signal.org", m4_l: "ES · EN · FR · PT · IT",
+        m1_l: "libsignal 0.94.4 ufficiale", m2_l: "Keystore + DB cifrato", m3_l: "Solo *.signal.org", m4_v: " Lingue", m4_l: "ES · EN · DE · FR · PT · IT",
         why_kicker: "Trasparenza e missione", why_title: "Perché WearOSignal? Sicurezza e trasparenza prima di tutto", why_lead: "Creato per usare Signal dal tuo polso senza mai rinunciare alla privacy.",
         why1_t: "Nessuna app ufficiale su Wear OS", why1_d: "WearOSignal è nato perché attualmente non esiste un'app companion ufficiale di Signal per Wear OS che permetta di usare il servizio dal polso e restare in contatto con gli amici mantenendo ciò che conta di più: la sicurezza.",
         why2_t: "Librerie ufficiali Signal · Zero tracciamento", why2_d: "Costruito sulle librerie ufficiali di Signal (libsignal), con database cifrato SQLCipher e connessione diretta ai server ufficiali. Nessun dato inviato o tracciato: verifica il codice su GitHub.",
