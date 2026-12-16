@@ -135,7 +135,7 @@ fun VoiceRecorderOverlay(
   }
 
   Box(
-    modifier = Modifier.fillMaxSize().background(Color(0xF2000000)),
+    modifier = Modifier.fillMaxSize().background(Color.Black),
     contentAlignment = Alignment.Center
   ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -374,7 +374,7 @@ fun QuickEmojiOverlay(
   var editing by remember { mutableStateOf(false) }
 
   Box(
-    modifier = Modifier.fillMaxSize().background(Color(0xEB000000)).clickable(onClick = onDismiss),
+    modifier = Modifier.fillMaxSize().background(Color.Black).clickable(onClick = onDismiss),
     contentAlignment = Alignment.Center
   ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {

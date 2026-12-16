@@ -73,9 +73,14 @@ fun ConversationsScreen(
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(palette.background)
+      .background(Color.Black)
   ) {
-    ScalingLazyColumn(state = listState) {
+    androidx.wear.compose.material.Scaffold(
+      positionIndicator = {
+        androidx.wear.compose.material.PositionIndicator(scalingLazyListState = listState)
+      }
+    ) {
+      ScalingLazyColumn(state = listState) {
       item {
         Column(
           horizontalAlignment = Alignment.CenterHorizontally,
@@ -228,6 +233,7 @@ fun ConversationsScreen(
 
       // Clearance so scrolled content never hides behind the Material 3 Expressive EdgeButton
       item { Spacer(modifier = Modifier.height(52.dp)) }
+      }
     }
 
     // Material 3 Expressive curved EdgeButton hugging the bottom watch bezel
@@ -248,7 +254,7 @@ fun ConversationsScreen(
       Box(
         modifier = Modifier
           .fillMaxSize()
-          .background(Color(0xEE050810))
+          .background(Color.Black)
           .clickable { selectedForMenu = null },
         contentAlignment = Alignment.Center
       ) {

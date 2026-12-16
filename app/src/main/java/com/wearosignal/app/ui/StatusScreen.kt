@@ -74,14 +74,18 @@ fun StatusScreen(
   var confirmUnlink by remember { mutableStateOf(false) }
 
   val palette = LocalExpressivePalette.current
-  var themeMode by remember { mutableStateOf(account.themeMode) }
 
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(palette.background)
+      .background(Color.Black)
   ) {
-    ScalingLazyColumn(state = listState) {
+    androidx.wear.compose.material.Scaffold(
+      positionIndicator = {
+        androidx.wear.compose.material.PositionIndicator(scalingLazyListState = listState)
+      }
+    ) {
+      ScalingLazyColumn(state = listState) {
       item {
         Column(
           horizontalAlignment = Alignment.CenterHorizontally,
@@ -131,59 +135,6 @@ fun StatusScreen(
             color = palette.primary,
             textAlign = TextAlign.Center
           )
-        }
-      }
-
-      // Material 3 Expressive Theme selector (Auto / Dark / Light)
-      item {
-        Column(
-          horizontalAlignment = Alignment.CenterHorizontally,
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 3.dp)
-            .liquidGlassSurface(RoundedCornerShape(26.dp))
-            .padding(horizontal = 10.dp, vertical = 10.dp)
-        ) {
-          Text(
-            text = stringResource(R.string.status_theme),
-            style = MaterialTheme.typography.caption1,
-            fontWeight = FontWeight.SemiBold,
-            color = palette.onSurface,
-            textAlign = TextAlign.Center
-          )
-          Spacer(modifier = Modifier.height(6.dp))
-          Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
-          ) {
-            val options = listOf(
-              com.wearosignal.app.account.AccountStore.THEME_AUTO to stringResource(R.string.status_theme_auto),
-              com.wearosignal.app.account.AccountStore.THEME_DARK to stringResource(R.string.status_theme_dark),
-              com.wearosignal.app.account.AccountStore.THEME_LIGHT to stringResource(R.string.status_theme_light)
-            )
-            options.forEach { (mode, label) ->
-              val selected = themeMode == mode
-              Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                  .clip(RoundedCornerShape(999.dp))
-                  .background(if (selected) palette.primary else palette.surfaceContainerHigh)
-                  .clickable {
-                    themeMode = mode
-                    account.themeMode = mode
-                  }
-                  .padding(horizontal = 8.dp, vertical = 5.dp)
-              ) {
-                Text(
-                  text = label,
-                  style = MaterialTheme.typography.caption3.copy(fontWeight = FontWeight.Bold),
-                  color = if (selected) palette.onPrimary else palette.onSurfaceVariant,
-                  maxLines = 1
-                )
-              }
-            }
-          }
         }
       }
 
@@ -387,6 +338,7 @@ fun StatusScreen(
           textAlign = TextAlign.Center,
           modifier = Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 14.dp)
         )
+      }
       }
     }
   }

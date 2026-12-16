@@ -49,7 +49,7 @@ fun PairingScreen(viewModel: LinkingViewModel, onLinked: () -> Unit) {
   val palette = LocalExpressivePalette.current
 
   Box(
-    modifier = Modifier.fillMaxSize().background(palette.background),
+    modifier = Modifier.fillMaxSize().background(Color.Black),
     contentAlignment = Alignment.Center
   ) {
     when (val s = state) {
@@ -71,15 +71,21 @@ fun PairingScreen(viewModel: LinkingViewModel, onLinked: () -> Unit) {
         val sizePx = with(LocalDensity.current) { qrSizeDp.roundToPx() }
         val qrBitmap = remember(s.url, sizePx) { QrCode.bitmap(s.url, sizePx) }
         val qrCardShape = RoundedCornerShape(18.dp)
+        val scrollState = rememberScrollState()
 
-        Column(
-          horizontalAlignment = Alignment.CenterHorizontally,
-          verticalArrangement = Arrangement.Center,
-          modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 18.dp, vertical = 14.dp)
+        androidx.wear.compose.material.Scaffold(
+          positionIndicator = {
+            androidx.wear.compose.material.PositionIndicator(scrollState = scrollState)
+          }
         ) {
+          Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier
+              .fillMaxSize()
+              .verticalScroll(scrollState)
+              .padding(horizontal = 18.dp, vertical = 14.dp)
+          ) {
           Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.caption1,
@@ -149,6 +155,7 @@ fun PairingScreen(viewModel: LinkingViewModel, onLinked: () -> Unit) {
             style = MaterialTheme.typography.caption3,
             color = palette.onSurfaceVariant
           )
+          }
         }
       }
 

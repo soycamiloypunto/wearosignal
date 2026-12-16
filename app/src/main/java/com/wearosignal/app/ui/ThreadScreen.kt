@@ -145,8 +145,13 @@ fun ThreadScreen(
     }
   }
 
-  Box(modifier = Modifier.fillMaxSize()) {
-    ScalingLazyColumn(state = listState) {
+  Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    androidx.wear.compose.material.Scaffold(
+      positionIndicator = {
+        androidx.wear.compose.material.PositionIndicator(scalingLazyListState = listState)
+      }
+    ) {
+      ScalingLazyColumn(state = listState) {
       item {
         Text(
           text = if (isGroup) "$title 👥" else title,
@@ -284,6 +289,7 @@ fun ThreadScreen(
           modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 52.dp)
         )
       }
+      }
     }
 
     // Option B Ultra Minimalista: curved Material 3 Expressive EdgeButton for Per-Chat Settings
@@ -403,12 +409,18 @@ private fun ChatSettingsOverlay(
     return
   }
 
+  val settingsListState = rememberScalingLazyListState()
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(Color(0xF2060912))
+      .background(Color.Black)
   ) {
-    ScalingLazyColumn(modifier = Modifier.fillMaxSize()) {
+    androidx.wear.compose.material.Scaffold(
+      positionIndicator = {
+        androidx.wear.compose.material.PositionIndicator(scalingLazyListState = settingsListState)
+      }
+    ) {
+      ScalingLazyColumn(state = settingsListState, modifier = Modifier.fillMaxSize()) {
       item {
         Column(
           horizontalAlignment = Alignment.CenterHorizontally,
@@ -503,6 +515,7 @@ private fun ChatSettingsOverlay(
           }
         }
       }
+      }
     }
   }
 }
@@ -518,12 +531,18 @@ private fun SafetyNumberOverlay(
     runCatching { com.wearosignal.app.crypto.SafetyNumberHelper.computeFormattedSafetyNumber(peer) }.getOrNull()
   }
 
+  val safetyListState = rememberScalingLazyListState()
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(Color(0xF5050811))
+      .background(Color.Black)
   ) {
-    ScalingLazyColumn(modifier = Modifier.fillMaxSize()) {
+    androidx.wear.compose.material.Scaffold(
+      positionIndicator = {
+        androidx.wear.compose.material.PositionIndicator(scalingLazyListState = safetyListState)
+      }
+    ) {
+      ScalingLazyColumn(state = safetyListState, modifier = Modifier.fillMaxSize()) {
       item {
         Column(
           horizontalAlignment = Alignment.CenterHorizontally,
@@ -607,6 +626,7 @@ private fun SafetyNumberOverlay(
           }
         }
       }
+      }
     }
   }
 }
@@ -628,12 +648,18 @@ private fun ChatActionHubOverlay(
   onDismiss: () -> Unit
 ) {
   val palette = LocalExpressivePalette.current
+  val hubListState = rememberScalingLazyListState()
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(palette.background.copy(alpha = 0.96f))
+      .background(Color.Black)
   ) {
-    ScalingLazyColumn(modifier = Modifier.fillMaxSize()) {
+    androidx.wear.compose.material.Scaffold(
+      positionIndicator = {
+        androidx.wear.compose.material.PositionIndicator(scalingLazyListState = hubListState)
+      }
+    ) {
+      ScalingLazyColumn(state = hubListState, modifier = Modifier.fillMaxSize()) {
       item {
         Box(
           contentAlignment = Alignment.Center,
@@ -734,6 +760,7 @@ private fun ChatActionHubOverlay(
           }
         }
       }
+      }
     }
   }
 }
@@ -750,7 +777,7 @@ private fun ReactionPalette(
   onDismiss: () -> Unit
 ) {
   Box(
-    modifier = Modifier.fillMaxSize().background(Color(0xEE000000)).clickable(onClick = onDismiss),
+    modifier = Modifier.fillMaxSize().background(Color.Black).clickable(onClick = onDismiss),
     contentAlignment = Alignment.Center
   ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 12.dp)) {

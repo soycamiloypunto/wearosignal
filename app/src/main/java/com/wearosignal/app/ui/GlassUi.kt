@@ -80,23 +80,6 @@ private val ExpressiveDarkPalette = ExpressivePalette(
   onErrorContainer = Color(0xFFF9DEDC)
 )
 
-private val ExpressiveLightPalette = ExpressivePalette(
-  isDark = false,
-  background = Color(0xFFF4F7FC),
-  surfaceContainer = Color(0xFFE6EDF8),
-  surfaceContainerHigh = Color(0xFFD9E4F5),
-  primary = Color(0xFF1A56DB),
-  onPrimary = Color(0xFFFFFFFF),
-  primaryContainer = Color(0xFFD3E3FD),
-  onPrimaryContainer = Color(0xFF062E6F),
-  secondaryContainer = Color(0xFFDDE6F5),
-  onSurface = Color(0xFF111827),
-  onSurfaceVariant = Color(0xFF4B5B78),
-  outlineVariant = Color(0xFFC2D0E6),
-  errorContainer = Color(0xFFFADBD8),
-  onErrorContainer = Color(0xFF7F1D1D)
-)
-
 val LocalExpressivePalette = staticCompositionLocalOf { ExpressiveDarkPalette }
 
 /** Static fallback tokens kept for compatibility across screens. */
@@ -115,48 +98,38 @@ object GlassColors {
 
 /**
  * Root WearOSignal Material 3 Expressive theme.
- * Resolves "auto" (follows system/watch theme), "dark" (OLED M3 Expressive), or "light".
- * On Wear OS 6+, uses system dynamic watch-face colors in Dark/Auto mode.
+ * Strictly enforces a pure OLED black (#000000) background across all screens per
+ * Google Play Wear OS App Quality Guidelines, while supporting Wear OS 6 dynamic watch-face accents.
  */
 @Composable
 fun WearOSignalTheme(content: @Composable () -> Unit) {
-  val themeMode by AppDeps.account.themeModeFlow.collectAsState()
-  val systemDark = isSystemInDarkTheme()
-  val useDark = when (themeMode) {
-    AccountStore.THEME_LIGHT -> false
-    AccountStore.THEME_DARK -> true
-    else -> systemDark
-  }
   val context = LocalContext.current
-  val dynamicM3: M3ColorScheme? = if (useDark) dynamicColorScheme(context) else null
+  val dynamicM3: M3ColorScheme? = dynamicColorScheme(context)
 
-  val palette = if (useDark) {
-    if (dynamicM3 != null) {
-      ExpressiveDarkPalette.copy(
-        primary = dynamicM3.primary,
-        onPrimary = dynamicM3.onPrimary,
-        primaryContainer = dynamicM3.primaryContainer,
-        onPrimaryContainer = dynamicM3.onPrimaryContainer,
-        surfaceContainer = dynamicM3.surfaceContainer,
-        surfaceContainerHigh = dynamicM3.surfaceContainerHigh,
-        onSurface = dynamicM3.onSurface,
-        onSurfaceVariant = dynamicM3.onSurfaceVariant,
-        outlineVariant = dynamicM3.outlineVariant
-      )
-    } else {
-      ExpressiveDarkPalette
-    }
+  val palette = if (dynamicM3 != null) {
+    ExpressiveDarkPalette.copy(
+      background = Color.Black,
+      primary = dynamicM3.primary,
+      onPrimary = dynamicM3.onPrimary,
+      primaryContainer = dynamicM3.primaryContainer,
+      onPrimaryContainer = dynamicM3.onPrimaryContainer,
+      surfaceContainer = dynamicM3.surfaceContainer,
+      surfaceContainerHigh = dynamicM3.surfaceContainerHigh,
+      onSurface = dynamicM3.onSurface,
+      onSurfaceVariant = dynamicM3.onSurfaceVariant,
+      outlineVariant = dynamicM3.outlineVariant
+    )
   } else {
-    ExpressiveLightPalette
+    ExpressiveDarkPalette
   }
 
-  val m3Scheme = dynamicM3 ?: M3ColorScheme(
+  val m3Scheme = (dynamicM3?.copy(background = Color.Black)) ?: M3ColorScheme(
     primary = palette.primary,
     onPrimary = palette.onPrimary,
     primaryContainer = palette.primaryContainer,
     onPrimaryContainer = palette.onPrimaryContainer,
     secondaryContainer = palette.secondaryContainer,
-    background = palette.background,
+    background = Color.Black,
     surfaceContainer = palette.surfaceContainer,
     surfaceContainerHigh = palette.surfaceContainerHigh,
     onSurface = palette.onSurface,
@@ -171,7 +144,7 @@ fun WearOSignalTheme(content: @Composable () -> Unit) {
     primaryVariant = palette.primaryContainer,
     secondary = palette.primary,
     secondaryVariant = palette.secondaryContainer,
-    background = palette.background,
+    background = Color.Black,
     surface = palette.surfaceContainer,
     error = Color(0xFFEF4444),
     onPrimary = palette.onPrimary,
@@ -185,7 +158,7 @@ fun WearOSignalTheme(content: @Composable () -> Unit) {
   CompositionLocalProvider(LocalExpressivePalette provides palette) {
     M3MaterialTheme(colorScheme = m3Scheme) {
       MaterialTheme(colors = m2Colors) {
-        Box(modifier = Modifier.background(palette.background)) {
+        Box(modifier = Modifier.background(Color.Black)) {
           content()
         }
       }
