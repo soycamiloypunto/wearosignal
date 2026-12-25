@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -66,9 +67,6 @@ fun ConversationsScreen(
 ) {
   val listState = rememberScalingLazyListState()
   val palette = LocalExpressivePalette.current
-  var selectedForMenu by remember { mutableStateOf<ConversationRow?>(null) }
-  var confirmDelete by remember { mutableStateOf(false) }
-  var pinLimitNotice by remember { mutableStateOf(false) }
 
   Box(
     modifier = Modifier
@@ -142,14 +140,7 @@ fun ConversationsScreen(
               .fillMaxWidth()
               .padding(vertical = 3.dp)
               .liquidGlassSurface(shape = RoundedCornerShape(22.dp), pinned = isPinned)
-              .combinedClickable(
-                onClick = { onOpen(conversation) },
-                onLongClick = {
-                  selectedForMenu = conversation
-                  confirmDelete = false
-                  pinLimitNotice = false
-                }
-              )
+              .clickable { onOpen(conversation) }
               .padding(horizontal = 11.dp, vertical = 9.dp)
           ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -210,118 +201,51 @@ fun ConversationsScreen(
         }
       }
 
-      // Option A (M3 Wear OS 6): full-width tonal "New chat" pill — sync is automatic (manual backup in Settings)
+      // Unified 2-button dock matching the in-chat composer dock: [ ＋ (New chat) | ⚙ (Settings) ]
       item {
         Box(
           contentAlignment = Alignment.Center,
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 6.dp)
-            .liquidGlassSurface(shape = RoundedCornerShape(999.dp), pinned = true)
-            .clickable(onClick = onNewMessage)
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+          modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 14.dp)
         ) {
-          Text(
-            text = "＋ ${stringResource(R.string.conversations_new_chat)}",
-            style = MaterialTheme.typography.caption1.copy(fontWeight = FontWeight.Bold),
-            color = palette.primary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-          )
-        }
-      }
-
-      // Clearance so scrolled content never hides behind the Material 3 Expressive EdgeButton
-      item { Spacer(modifier = Modifier.height(52.dp)) }
-      }
-    }
-
-    // Material 3 Expressive curved EdgeButton hugging the bottom watch bezel
-    androidx.wear.compose.material3.EdgeButton(
-      onClick = onOpenSettings,
-      modifier = Modifier.align(Alignment.BottomCenter)
-    ) {
-      Icon(
-        painter = painterResource(R.drawable.ic_settings),
-        contentDescription = stringResource(R.string.conversations_settings),
-        tint = palette.onPrimary,
-        modifier = Modifier.size(20.dp)
-      )
-    }
-
-    selectedForMenu?.let { target ->
-      val isPinned = target.peer in pinnedPeers
-      Box(
-        modifier = Modifier
-          .fillMaxSize()
-          .background(Color.Black)
-          .clickable { selectedForMenu = null },
-        contentAlignment = Alignment.Center
-      ) {
-        Column(
-          horizontalAlignment = Alignment.CenterHorizontally,
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .liquidGlassSurface(shape = RoundedCornerShape(24.dp))
-            .padding(14.dp)
-        ) {
-          Text(
-            text = target.title,
-            style = MaterialTheme.typography.title3,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(bottom = 8.dp)
-          )
-          if (pinLimitNotice) {
-            Text(
-              text = stringResource(R.string.conversations_pin_limit),
-              style = MaterialTheme.typography.caption3,
-              color = Color(0xFFFFAB91),
-              textAlign = TextAlign.Center,
-              modifier = Modifier.padding(bottom = 6.dp)
-            )
+          Row(
+            horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+              .liquidGlassSurface(shape = RoundedCornerShape(999.dp))
+              .padding(horizontal = 10.dp, vertical = 6.dp)
+          ) {
+            Box(
+              contentAlignment = Alignment.Center,
+              modifier = Modifier
+                .size(42.dp)
+                .clip(RoundedCornerShape(15.dp))
+                .background(palette.primary)
+                .clickable(onClick = onNewMessage)
+            ) {
+              Text(
+                text = "＋",
+                style = MaterialTheme.typography.title3,
+                color = palette.onPrimary
+              )
+            }
+            Box(
+              contentAlignment = Alignment.Center,
+              modifier = Modifier
+                .size(42.dp)
+                .clip(CircleShape)
+                .background(palette.surfaceContainerHigh)
+                .clickable(onClick = onOpenSettings)
+            ) {
+              Icon(
+                painter = painterResource(R.drawable.ic_settings),
+                contentDescription = stringResource(R.string.conversations_settings),
+                tint = palette.onSurface,
+                modifier = Modifier.size(20.dp)
+              )
+            }
           }
-          Chip(
-            label = {
-              Text(
-                if (isPinned) "📌 ${stringResource(R.string.conversations_unpin)}"
-                else "📌 ${stringResource(R.string.conversations_pin)}"
-              )
-            },
-            onClick = {
-              val ok = onTogglePin(target)
-              if (ok) {
-                selectedForMenu = null
-              } else {
-                pinLimitNotice = true
-              }
-            },
-            colors = ChipDefaults.primaryChipColors(),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)
-          )
-          Chip(
-            label = {
-              Text(
-                if (confirmDelete) stringResource(R.string.conversations_delete_confirm)
-                else "🗑 ${stringResource(R.string.conversations_delete)}"
-              )
-            },
-            onClick = {
-              if (!confirmDelete) {
-                confirmDelete = true
-              } else {
-                selectedForMenu = null
-                onDeleteConversation(target)
-              }
-            },
-            colors = ChipDefaults.chipColors(
-              backgroundColor = if (confirmDelete) Color(0xFFD32F2F) else Color(0xFF5C1E1E),
-              contentColor = Color.White
-            ),
-            modifier = Modifier.fillMaxWidth()
-          )
         }
+      }
       }
     }
   }

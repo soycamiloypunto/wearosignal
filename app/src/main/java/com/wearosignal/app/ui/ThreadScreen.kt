@@ -102,7 +102,10 @@ fun ThreadScreen(
   onReact: (MessageRow, String) -> Unit,
   onReactCustom: (MessageRow) -> Unit,
   onDeleteForMe: (MessageRow) -> Unit = {},
-  onDeleteForEveryone: (MessageRow) -> Unit = {}
+  onDeleteForEveryone: (MessageRow) -> Unit = {},
+  isPinned: Boolean = false,
+  onTogglePin: () -> Boolean = { false },
+  onDeleteChat: () -> Unit = {}
 ) {
   val context = LocalContext.current
   val palette = LocalExpressivePalette.current
@@ -206,17 +209,17 @@ fun ThreadScreen(
           modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp)
         ) {
           Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
               .liquidGlassSurface(shape = RoundedCornerShape(999.dp))
-              .padding(horizontal = 8.dp, vertical = 5.dp)
+              .padding(horizontal = 7.dp, vertical = 5.dp)
           ) {
-            // Option B Ultra Minimalista: ＋ opens Most-Used Emojis, Recent Stickers & Share Location
+            // 1. ＋ opens Most-Used Emojis, Recent Stickers & Share Location
             Box(
               contentAlignment = Alignment.Center,
               modifier = Modifier
-                .size(38.dp)
+                .size(34.dp)
                 .clip(androidx.compose.foundation.shape.CircleShape)
                 .background(palette.surfaceContainerHigh)
                 .clickable { showEmojiPicker = true }
@@ -227,12 +230,12 @@ fun ThreadScreen(
                 color = palette.onSurface
               )
             }
-            // Primary Material 3 Expressive Microphone button in center
+            // 2. Primary Microphone button
             Box(
               contentAlignment = Alignment.Center,
               modifier = Modifier
-                .size(46.dp)
-                .clip(RoundedCornerShape(16.dp))
+                .size(42.dp)
+                .clip(RoundedCornerShape(15.dp))
                 .background(palette.primary)
                 .clickable(enabled = !sendingVoice) { startVoiceRecording() }
             ) {
@@ -240,13 +243,14 @@ fun ThreadScreen(
                 painter = painterResource(R.drawable.ic_mic),
                 contentDescription = stringResource(R.string.thread_voice_recording),
                 tint = palette.onPrimary,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(20.dp)
               )
             }
+            // 3. Keyboard / Dictation
             Box(
               contentAlignment = Alignment.Center,
               modifier = Modifier
-                .size(38.dp)
+                .size(34.dp)
                 .clip(androidx.compose.foundation.shape.CircleShape)
                 .background(palette.surfaceContainerHigh)
                 .clickable(onClick = onReply)
@@ -255,7 +259,23 @@ fun ThreadScreen(
                 painter = painterResource(R.drawable.ic_keyboard),
                 contentDescription = stringResource(R.string.thread_reply),
                 tint = palette.onSurface,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(18.dp)
+              )
+            }
+            // 4. Per-Chat Settings (replaces floating EdgeButton for visual consistency)
+            Box(
+              contentAlignment = Alignment.Center,
+              modifier = Modifier
+                .size(34.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(palette.surfaceContainerHigh)
+                .clickable { showChatSettings = true }
+            ) {
+              Icon(
+                painter = painterResource(R.drawable.ic_settings),
+                contentDescription = stringResource(R.string.chat_settings_title),
+                tint = palette.onSurface,
+                modifier = Modifier.size(18.dp)
               )
             }
           }
@@ -286,24 +306,9 @@ fun ThreadScreen(
           },
           onClick = { editingQuickReplies = !editingQuickReplies },
           colors = ChipDefaults.secondaryChipColors(),
-          modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 52.dp)
+          modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 14.dp)
         )
       }
-      }
-    }
-
-    // Option B Ultra Minimalista: curved Material 3 Expressive EdgeButton for Per-Chat Settings
-    if (!showVoiceRecorder && !showEmojiPicker && !showChatSettings && playingVideoPath == null && reactingTo == null) {
-      androidx.wear.compose.material3.EdgeButton(
-        onClick = { showChatSettings = true },
-        modifier = Modifier.align(Alignment.BottomCenter)
-      ) {
-        Icon(
-          painter = painterResource(R.drawable.ic_settings),
-          contentDescription = stringResource(R.string.chat_settings_title),
-          tint = palette.onPrimary,
-          modifier = Modifier.size(20.dp)
-        )
       }
     }
 
@@ -342,6 +347,12 @@ fun ThreadScreen(
       ChatSettingsOverlay(
         peer = peer,
         chatTitle = title,
+        initialPinned = isPinned,
+        onTogglePin = onTogglePin,
+        onDeleteChat = {
+          showChatSettings = false
+          onDeleteChat()
+        },
         onDismiss = { showChatSettings = false }
       )
     }
@@ -391,12 +402,19 @@ fun ThreadScreen(
 private fun ChatSettingsOverlay(
   peer: String,
   chatTitle: String,
+  initialPinned: Boolean,
+  onTogglePin: () -> Boolean,
+  onDeleteChat: () -> Unit,
   onDismiss: () -> Unit
 ) {
   val account = com.wearosignal.app.AppDeps.account
+  val palette = LocalExpressivePalette.current
   var notifyEnabled by remember(peer) { mutableStateOf(!account.isChatMuted(peer)) }
   var showSender by remember(peer) { mutableStateOf(account.showSenderForChat(peer)) }
   var showMessage by remember(peer) { mutableStateOf(account.showMessageForChat(peer)) }
+  var pinned by remember(peer, initialPinned) { mutableStateOf(initialPinned) }
+  var pinLimitNotice by remember(peer) { mutableStateOf(false) }
+  var confirmDelete by remember(peer) { mutableStateOf(false) }
   var showingSafetyNumber by remember(peer) { mutableStateOf(false) }
   val isDirectChat = remember(peer) { org.signal.core.models.ServiceId.parseOrNull(peer) != null }
 
@@ -497,6 +515,67 @@ private fun ChatSettingsOverlay(
               textAlign = TextAlign.Center
             )
           }
+        }
+      }
+      // Pin / Unpin chat card (moved from home long-press popup into Chat Settings)
+      item {
+        Column(
+          horizontalAlignment = Alignment.CenterHorizontally,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 6.dp, vertical = 3.dp)
+            .liquidGlassSurface(RoundedCornerShape(20.dp), pinned = pinned)
+            .clickable {
+              val ok = onTogglePin()
+              if (ok) {
+                pinned = !pinned
+                pinLimitNotice = false
+              } else {
+                pinLimitNotice = true
+              }
+            }
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+        ) {
+          Text(
+            text = if (pinned) "📌 ${stringResource(R.string.conversations_unpin)}" else "📌 ${stringResource(R.string.conversations_pin)}",
+            style = MaterialTheme.typography.caption1,
+            color = palette.onSurface,
+            textAlign = TextAlign.Center
+          )
+          if (pinLimitNotice) {
+            Text(
+              text = stringResource(R.string.conversations_pin_limit),
+              style = MaterialTheme.typography.caption3,
+              color = Color(0xFFFFAB91),
+              textAlign = TextAlign.Center
+            )
+          }
+        }
+      }
+      // Delete chat card (tap twice to confirm, synced with phone)
+      item {
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 6.dp, vertical = 3.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(if (confirmDelete) Color(0xFFD32F2F) else Color(0xFF4A1818))
+            .clickable {
+              if (!confirmDelete) {
+                confirmDelete = true
+              } else {
+                onDeleteChat()
+              }
+            }
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+        ) {
+          Text(
+            text = if (confirmDelete) stringResource(R.string.conversations_delete_confirm) else "🗑 ${stringResource(R.string.conversations_delete)}",
+            style = MaterialTheme.typography.caption1,
+            color = Color.White,
+            textAlign = TextAlign.Center
+          )
         }
       }
       item {
@@ -776,45 +855,90 @@ private fun ReactionPalette(
   onDeleteForAll: () -> Unit,
   onDismiss: () -> Unit
 ) {
+  val palette = LocalExpressivePalette.current
+  val reactionListState = rememberScalingLazyListState()
   Box(
-    modifier = Modifier.fillMaxSize().background(Color.Black).clickable(onClick = onDismiss),
-    contentAlignment = Alignment.Center
+    modifier = Modifier.fillMaxSize().background(Color.Black)
   ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 12.dp)) {
-      quickEmojis.chunked(3).forEach { rowEmojis ->
-        Row {
-          rowEmojis.forEach { emoji ->
-            PaletteButton(
-              label = emoji,
-              highlighted = emoji == myReaction,
-              onClick = { onPick(emoji) }
+    androidx.wear.compose.material.Scaffold(
+      positionIndicator = {
+        androidx.wear.compose.material.PositionIndicator(scalingLazyListState = reactionListState)
+      }
+    ) {
+      ScalingLazyColumn(
+        state = reactionListState,
+        modifier = Modifier.fillMaxSize()
+      ) {
+        item {
+          Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+          ) {
+            quickEmojis.chunked(3).forEach { rowEmojis ->
+              Row(horizontalArrangement = Arrangement.Center) {
+                rowEmojis.forEach { emoji ->
+                  PaletteButton(
+                    label = emoji,
+                    highlighted = emoji == myReaction,
+                    onClick = { onPick(emoji) }
+                  )
+                }
+              }
+            }
+            Row(horizontalArrangement = Arrangement.Center) {
+              if (myReaction != null && myReaction !in quickEmojis) {
+                PaletteButton(label = myReaction, highlighted = true, onClick = { onPick(myReaction) })
+              }
+              PaletteButton(label = "＋", highlighted = false, onClick = onPickCustom)
+            }
+          }
+        }
+        // Stacked full-width delete buttons (scrollable, readable on round watches)
+        item {
+          Chip(
+            label = {
+              Text(
+                text = "🗑 ${stringResource(R.string.thread_delete_for_me)}",
+                style = MaterialTheme.typography.caption2,
+                maxLines = 1
+              )
+            },
+            onClick = onDeleteForMe,
+            colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF4A1C1C), contentColor = Color.White),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp)
+          )
+        }
+        if (canDeleteForAll) {
+          item {
+            Chip(
+              label = {
+                Text(
+                  text = "🗑 ${stringResource(R.string.thread_delete_for_all)}",
+                  style = MaterialTheme.typography.caption2,
+                  maxLines = 1
+                )
+              },
+              onClick = onDeleteForAll,
+              colors = ChipDefaults.chipColors(backgroundColor = Color(0xFFB71C1C), contentColor = Color.White),
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp)
             )
           }
         }
-      }
-      Row {
-        if (myReaction != null && myReaction !in quickEmojis) {
-          PaletteButton(label = myReaction, highlighted = true, onClick = { onPick(myReaction) })
-        }
-        PaletteButton(label = "＋", highlighted = false, onClick = onPickCustom)
-      }
-      Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier.padding(top = 6.dp)
-      ) {
-        Chip(
-          label = { Text("🗑 ${stringResource(R.string.thread_delete_for_me)}", style = MaterialTheme.typography.caption3, maxLines = 1) },
-          onClick = onDeleteForMe,
-          colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF4A1C1C), contentColor = Color.White),
-          modifier = Modifier.weight(1f)
-        )
-        if (canDeleteForAll) {
-          Chip(
-            label = { Text("🗑 ${stringResource(R.string.thread_delete_for_all)}", style = MaterialTheme.typography.caption3, maxLines = 1) },
-            onClick = onDeleteForAll,
-            colors = ChipDefaults.chipColors(backgroundColor = Color(0xFFB71C1C), contentColor = Color.White),
-            modifier = Modifier.weight(1f)
-          )
+        item {
+          Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 14.dp)
+          ) {
+            Box(
+              contentAlignment = Alignment.Center,
+              modifier = Modifier
+                .size(38.dp)
+                .liquidBlueGlowCircle()
+                .clickable(onClick = onDismiss)
+            ) {
+              Text("✕", style = MaterialTheme.typography.caption1, color = palette.onPrimary)
+            }
+          }
         }
       }
     }

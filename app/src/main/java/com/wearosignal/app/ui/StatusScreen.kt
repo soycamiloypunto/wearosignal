@@ -142,7 +142,11 @@ fun StatusScreen(
         GlassToggleCard(
           title = stringResource(R.string.status_notifications),
           subtitle = if (backgroundPolling) {
-            stringResource(R.string.status_polls_every, intervalMinutes)
+            if (intervalMinutes >= 60) {
+              stringResource(R.string.status_polls_every_hours, intervalMinutes / 60)
+            } else {
+              stringResource(R.string.status_polls_every, intervalMinutes)
+            }
           } else {
             stringResource(R.string.status_phone_forwards)
           },
@@ -157,30 +161,45 @@ fun StatusScreen(
 
       if (backgroundPolling) {
         item {
-          Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
+          Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
           ) {
-            listOf(1, 5, 15).forEach { mins ->
-              val selected = intervalMinutes == mins
-              Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                  .size(42.dp)
-                  .then(if (selected) Modifier.liquidBlueGlowCircle() else Modifier.liquidGlassSurface(shape = CircleShape))
-                  .clickable {
-                    intervalMinutes = mins
-                    account.pollIntervalMinutes = mins
-                    PollScheduler.scheduleNext(context)
-                  }
-              ) {
-                Text(
-                  text = "${mins}m",
-                  style = MaterialTheme.typography.caption1.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White
-                )
+            Row(
+              horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
+              verticalAlignment = Alignment.CenterVertically,
+              modifier = Modifier.fillMaxWidth()
+            ) {
+              listOf(5, 15, 30, 120).forEach { mins ->
+                val selected = intervalMinutes == mins
+                val label = if (mins >= 60) "${mins / 60}h" else "${mins}m"
+                Box(
+                  contentAlignment = Alignment.Center,
+                  modifier = Modifier
+                    .size(38.dp)
+                    .then(if (selected) Modifier.liquidBlueGlowCircle() else Modifier.liquidGlassSurface(shape = CircleShape))
+                    .clickable {
+                      intervalMinutes = mins
+                      account.pollIntervalMinutes = mins
+                      PollScheduler.scheduleNext(context)
+                    }
+                ) {
+                  Text(
+                    text = label,
+                    style = MaterialTheme.typography.caption2.copy(fontWeight = FontWeight.Bold),
+                    color = if (selected) palette.onPrimary else palette.onSurface
+                  )
+                }
               }
+            }
+            if (intervalMinutes <= 5) {
+              Text(
+                text = "⚠ ${stringResource(R.string.status_interval_battery_warning)}",
+                style = MaterialTheme.typography.caption3,
+                color = Color(0xFFFFB74D),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 5.dp, start = 10.dp, end = 10.dp)
+              )
             }
           }
         }

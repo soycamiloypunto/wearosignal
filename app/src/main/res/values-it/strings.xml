@@ -105,4 +105,6 @@
     <string name="thread_location_error">Posizione non disponibile</string>
     <string name="thread_recent_stickers">Sticker recenti</string>
     <string name="thread_most_used_emojis">Più usati</string>
+    <string name="status_polls_every_hours">Controlla ogni %1$d h</string>
+    <string name="status_interval_battery_warning">5 min consuma più batteria</string>
 </resources>

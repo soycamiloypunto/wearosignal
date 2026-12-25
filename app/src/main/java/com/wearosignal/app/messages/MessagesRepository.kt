@@ -371,8 +371,14 @@ class MessagesRepository(private val db: WatchDatabase) {
       }
     }
     if (seen.isNotEmpty()) {
-      val values = ContentValues().apply { put("seen_at", System.currentTimeMillis()) }
-      db.writableDatabase.update("messages", values, "peer = ? AND from_self = 0 AND seen_at = 0", arrayOf(peer))
+      val now = System.currentTimeMillis()
+      // Mark seen AND start disappearing countdown for any incoming message with an expire timer.
+      db.writableDatabase.execSQL(
+        "UPDATE messages SET seen_at = ?, " +
+          "expires_at = CASE WHEN expire_timer > 0 AND expires_at = 0 THEN (? + expire_timer * 1000) ELSE expires_at END " +
+          "WHERE peer = ? AND from_self = 0 AND seen_at = 0",
+        arrayOf<Any>(now, now, peer)
+      )
     }
     return seen
   }

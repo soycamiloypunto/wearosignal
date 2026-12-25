@@ -105,4 +105,6 @@
     <string name="thread_location_error">Standort nicht verfügbar</string>
     <string name="thread_recent_stickers">Letzte Sticker</string>
     <string name="thread_most_used_emojis">Meistgenutzt</string>
+    <string name="status_polls_every_hours">Prüft alle %1$d Std.</string>
+    <string name="status_interval_battery_warning">5 Min. verbraucht mehr Akku</string>
 </resources>

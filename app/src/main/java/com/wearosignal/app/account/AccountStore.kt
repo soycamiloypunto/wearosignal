@@ -81,8 +81,8 @@ class AccountStore(context: Context) {
     set(value) = prefs.edit { putLong("last_prekey_check_at", value) }
 
   var pollIntervalMinutes: Int
-    get() = prefs.getInt("poll_interval_minutes", 5)
-    set(value) = prefs.edit { putInt("poll_interval_minutes", value) }
+    get() = prefs.getInt("poll_interval_minutes", 15).coerceAtLeast(5)
+    set(value) = prefs.edit { putInt("poll_interval_minutes", value.coerceAtLeast(5)) }
 
   /**
    * Whether to keep polling in the background on a recurring alarm. Off by default: in normal use

@@ -396,6 +396,19 @@ fun WearSignalNavHost() {
             refreshKey++
             pollCount++
           }
+        },
+        isPinned = conversation.peer in AppDeps.account.pinnedPeers,
+        onTogglePin = { AppDeps.account.togglePin(conversation.peer) },
+        onDeleteChat = {
+          scope.launch {
+            withContext(Dispatchers.IO) {
+              MessageSender.deleteConversationSynced(conversation.peer, conversation.isGroup)
+            }
+            openConversation = null
+            pollCount++
+            Glanceables.requestUpdate(AppDeps.context)
+            navController.popBackStack()
+          }
         }
       )
     }

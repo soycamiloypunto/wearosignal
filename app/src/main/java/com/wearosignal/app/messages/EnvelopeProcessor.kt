@@ -146,7 +146,9 @@ class EnvelopeProcessor(private val messages: MessagesRepository) {
       }
       val attachmentType = attachment?.contentType ?: if (stickerPointer != null) "image/webp" else null
       val sentAt = data.timestamp ?: envelope.clientTimestamp ?: serverDeliveredTimestamp
-      val expiresAt = if (expireTimer > 0) sentAt + expireTimer * 1000L else 0L
+      // Disappearing timer for incoming messages starts ONLY once read (on watch or synced from phone),
+      // matching Signal mobile so unread messages never vanish before the user sees them.
+      val expiresAt = 0L
       return IncomingMessage(
         peer = peer,
         senderAci = sourceServiceId.toString(),
@@ -322,13 +324,17 @@ class EnvelopeProcessor(private val messages: MessagesRepository) {
       if (timestamp == null) continue
       if (sender != null) {
         db.execSQL(
-          "UPDATE messages SET seen_at = ? WHERE from_self = 0 AND seen_at = 0 AND sent_at = ? AND sender_aci = ?",
-          arrayOf<Any>(now, timestamp, sender.toString())
+          "UPDATE messages SET seen_at = ?, " +
+            "expires_at = CASE WHEN expire_timer > 0 AND expires_at = 0 THEN (? + expire_timer * 1000) ELSE expires_at END " +
+            "WHERE from_self = 0 AND seen_at = 0 AND sent_at = ? AND sender_aci = ?",
+          arrayOf<Any>(now, now, timestamp, sender.toString())
         )
       } else {
         db.execSQL(
-          "UPDATE messages SET seen_at = ? WHERE from_self = 0 AND seen_at = 0 AND sent_at = ?",
-          arrayOf(now, timestamp)
+          "UPDATE messages SET seen_at = ?, " +
+            "expires_at = CASE WHEN expire_timer > 0 AND expires_at = 0 THEN (? + expire_timer * 1000) ELSE expires_at END " +
+            "WHERE from_self = 0 AND seen_at = 0 AND sent_at = ?",
+          arrayOf<Any>(now, now, timestamp)
         )
       }
     }
